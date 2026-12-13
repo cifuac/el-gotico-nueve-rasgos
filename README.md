@@ -11,4 +11,4 @@ Presentación sobre el gótico en nueve rasgos y nueve ejemplos literarios, a pa
 - La barra de segmentos al pie salta a cualquier rasgo; «Índice» vuelve a la portada.
 - `F`: pantalla completa.
 
-Página estática: `index.html`, ilustraciones en `img/` y transiciones en `video/`.
+Página estática: `index.html`, ilustraciones en `img/` y videos en `video/`: las transiciones de papel (`arrugado-*`, `despliegue-*`) y las ilustraciones animadas con profundidad (`anim-*`), generadas en Google Flow a partir de cada ilustración. Solo se reproduce la de la lámina visible; con «reducir movimiento» activado en el sistema se muestra la ilustración fija.

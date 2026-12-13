@@ -19,6 +19,8 @@ a{color:#0D0C0F}a:hover{color:#8C2420}
 .nav{transition:color .2s ease,border-color .2s ease}
 .nav:hover{color:#8C2420;border-color:#8C2420}
 [data-go]{cursor:pointer}
+video.anim{opacity:0;transition:opacity .5s ease;pointer-events:none}video.anim.ready{opacity:1}
+@media (prefers-reduced-motion: reduce){video.anim{display:none}}
 .bt{transition:background-color .22s ease,border-color .22s ease,color .22s ease,box-shadow .22s ease,transform .22s ease}
 .bt .bt-ic{transition:background-color .22s ease,color .22s ease}
 .bt .bt-arr{transition:transform .22s ease}
@@ -83,6 +85,7 @@ body[data-dc-editor-on] .dk-ui{display:none}
     </svg>
     <div style="position: absolute; left: 96px; top: 60px; width: 500px; height: 780px; clip-path: path('M 0 780 L 0 433 A 500 500 0 0 1 250 0 A 500 500 0 0 1 500 433 L 500 780 Z'); background: #E9E2D5">
       <img src="img/portada.jpg" alt="Ilustración: ruinas de una abadía gótica a la luz de la luna, con un ventanal ojival quebrado" style="width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%; display: block">
+    <video class="anim" src="video/anim-portada.mp4" muted loop playsinline preload="none" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block"></video>
     </div>
   </div>
   <div style="box-sizing: border-box; padding: 72px 96px 64px 40px; display: flex; flex-direction: column; justify-content: space-between; min-width: 0">
@@ -117,6 +120,7 @@ body[data-dc-editor-on] .dk-ui{display:none}
 <div style="width: 1600px; height: 900px; box-sizing: border-box; background: #F4EFE6; color: #0D0C0F; font-family: Inter, system-ui, sans-serif; font-weight: 500; display: grid; grid-template-columns: 480px minmax(0, 1fr); overflow: hidden">
   <figure style="position: relative; margin: 0; height: 900px; overflow: hidden; background: #E9E2D5">
     <img src="img/rasgo-1.jpg" alt="Ilustración: una mansión ruinosa con una grieta en zigzag, reflejada en un estanque negro bajo una luna roja" style="width: 100%; height: 100%; object-fit: cover; display: block">
+    <video class="anim" src="video/anim-rasgo-1.mp4" muted loop playsinline preload="none" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block"></video>
   </figure>
   <div style="box-sizing: border-box; padding: 56px 88px 44px 80px; display: flex; flex-direction: column; min-width: 0">
     <div style="display: flex; justify-content: space-between; align-items: center; gap: 24px"><span style="font-size: 14px; font-weight: 700; letter-spacing: 0.22em; text-transform: uppercase; color: #8C2420">Rasgo I de IX</span><a class="pill" data-go="Main" role="link" tabindex="0" style="display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 18px 0 14px; border: 1px solid #C6B9A3; border-radius: 999px; color: #3A3630; text-decoration: none; font-size: 14px; font-weight: 600; letter-spacing: 0.04em"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="1"></rect><rect x="13.5" y="4" width="6.5" height="6.5" rx="1"></rect><rect x="4" y="13.5" width="6.5" height="6.5" rx="1"></rect><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1"></rect></svg><span>Índice</span></a></div>
@@ -151,6 +155,7 @@ body[data-dc-editor-on] .dk-ui{display:none}
 <div style="width: 1600px; height: 900px; box-sizing: border-box; background: #F4EFE6; color: #0D0C0F; font-family: Inter, system-ui, sans-serif; font-weight: 500; display: grid; grid-template-columns: 480px minmax(0, 1fr); overflow: hidden">
   <figure style="position: relative; margin: 0; height: 900px; overflow: hidden; background: #E9E2D5">
     <img src="img/rasgo-2.jpg" alt="Ilustración: caballeros esqueléticos cabalgan por un monte nevado junto a una capilla en ruinas" style="width: 100%; height: 100%; object-fit: cover; display: block">
+    <video class="anim" src="video/anim-rasgo-2.mp4" muted loop playsinline preload="none" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block"></video>
   </figure>
   <div style="box-sizing: border-box; padding: 56px 88px 44px 80px; display: flex; flex-direction: column; min-width: 0">
     <div style="display: flex; justify-content: space-between; align-items: center; gap: 24px"><span style="font-size: 14px; font-weight: 700; letter-spacing: 0.22em; text-transform: uppercase; color: #8C2420">Rasgo II de IX</span><a class="pill" data-go="Main" role="link" tabindex="0" style="display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 18px 0 14px; border: 1px solid #C6B9A3; border-radius: 999px; color: #3A3630; text-decoration: none; font-size: 14px; font-weight: 600; letter-spacing: 0.04em"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="1"></rect><rect x="13.5" y="4" width="6.5" height="6.5" rx="1"></rect><rect x="4" y="13.5" width="6.5" height="6.5" rx="1"></rect><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1"></rect></svg><span>Índice</span></a></div>
@@ -183,6 +188,7 @@ body[data-dc-editor-on] .dk-ui{display:none}
 <div style="width: 1600px; height: 900px; box-sizing: border-box; background: #F4EFE6; color: #0D0C0F; font-family: Inter, system-ui, sans-serif; font-weight: 500; display: grid; grid-template-columns: 380px minmax(0, 1fr); overflow: hidden">
   <figure style="position: relative; margin: 0; height: 900px; overflow: hidden; background: #E9E2D5">
     <img src="img/rasgo-3.jpg" alt="Ilustración: una joven con vestido blanco extiende la mano hacia un cuadro cubierto por un velo negro, a la luz de una vela" style="width: 100%; height: 100%; object-fit: cover; display: block">
+    <video class="anim" src="video/anim-rasgo-3.mp4" muted loop playsinline preload="none" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block"></video>
   </figure>
   <div style="box-sizing: border-box; padding: 52px 88px 40px 80px; display: flex; flex-direction: column; min-width: 0">
     <div style="display: flex; justify-content: space-between; align-items: center; gap: 24px"><span style="font-size: 14px; font-weight: 700; letter-spacing: 0.22em; text-transform: uppercase; color: #8C2420">Rasgo III de IX</span><a class="pill" data-go="Main" role="link" tabindex="0" style="display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 18px 0 14px; border: 1px solid #C6B9A3; border-radius: 999px; color: #3A3630; text-decoration: none; font-size: 14px; font-weight: 600; letter-spacing: 0.04em"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="1"></rect><rect x="13.5" y="4" width="6.5" height="6.5" rx="1"></rect><rect x="4" y="13.5" width="6.5" height="6.5" rx="1"></rect><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1"></rect></svg><span>Índice</span></a></div>
@@ -218,6 +224,7 @@ body[data-dc-editor-on] .dk-ui{display:none}
 <div style="width: 1600px; height: 900px; box-sizing: border-box; background: #F4EFE6; color: #0D0C0F; font-family: Inter, system-ui, sans-serif; font-weight: 500; display: grid; grid-template-columns: 480px minmax(0, 1fr); overflow: hidden">
   <figure style="position: relative; margin: 0; height: 900px; overflow: hidden; background: #E9E2D5">
     <img src="img/rasgo-4.jpg" alt="Ilustración: un caballero victoriano en una calle de Londres con niebla; su sombra en el muro es otra figura, encorvada" style="width: 100%; height: 100%; object-fit: cover; display: block">
+    <video class="anim" src="video/anim-rasgo-4.mp4" muted loop playsinline preload="none" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block"></video>
   </figure>
   <div style="box-sizing: border-box; padding: 56px 88px 44px 80px; display: flex; flex-direction: column; min-width: 0">
     <div style="display: flex; justify-content: space-between; align-items: center; gap: 24px"><span style="font-size: 14px; font-weight: 700; letter-spacing: 0.22em; text-transform: uppercase; color: #8C2420">Rasgo IV de IX</span><a class="pill" data-go="Main" role="link" tabindex="0" style="display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 18px 0 14px; border: 1px solid #C6B9A3; border-radius: 999px; color: #3A3630; text-decoration: none; font-size: 14px; font-weight: 600; letter-spacing: 0.04em"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="1"></rect><rect x="13.5" y="4" width="6.5" height="6.5" rx="1"></rect><rect x="4" y="13.5" width="6.5" height="6.5" rx="1"></rect><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1"></rect></svg><span>Índice</span></a></div>
@@ -258,6 +265,7 @@ body[data-dc-editor-on] .dk-ui{display:none}
 <div style="width: 1600px; height: 900px; box-sizing: border-box; background: #F4EFE6; color: #0D0C0F; font-family: Inter, system-ui, sans-serif; font-weight: 500; display: grid; grid-template-columns: 480px minmax(0, 1fr); overflow: hidden">
   <figure style="position: relative; margin: 0; height: 900px; overflow: hidden; background: #E9E2D5">
     <img src="img/rasgo-5.jpg" alt="Ilustración: un joven científico junto a un cuerpo cubierto por una sábana, entre libros de alquimia y aparatos eléctricos, en un desván con relámpagos" style="width: 100%; height: 100%; object-fit: cover; display: block">
+    <video class="anim" src="video/anim-rasgo-5.mp4" muted loop playsinline preload="none" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block"></video>
   </figure>
   <div style="box-sizing: border-box; padding: 56px 88px 44px 80px; display: flex; flex-direction: column; min-width: 0">
     <div style="display: flex; justify-content: space-between; align-items: center; gap: 24px"><span style="font-size: 14px; font-weight: 700; letter-spacing: 0.22em; text-transform: uppercase; color: #8C2420">Rasgo V de IX</span><a class="pill" data-go="Main" role="link" tabindex="0" style="display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 18px 0 14px; border: 1px solid #C6B9A3; border-radius: 999px; color: #3A3630; text-decoration: none; font-size: 14px; font-weight: 600; letter-spacing: 0.04em"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="1"></rect><rect x="13.5" y="4" width="6.5" height="6.5" rx="1"></rect><rect x="4" y="13.5" width="6.5" height="6.5" rx="1"></rect><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1"></rect></svg><span>Índice</span></a></div>
@@ -298,6 +306,7 @@ body[data-dc-editor-on] .dk-ui{display:none}
 <div style="width: 1600px; height: 900px; box-sizing: border-box; background: #F4EFE6; color: #0D0C0F; font-family: Inter, system-ui, sans-serif; font-weight: 500; display: grid; grid-template-columns: 480px minmax(0, 1fr); overflow: hidden">
   <figure style="position: relative; margin: 0; height: 900px; overflow: hidden; background: #E9E2D5">
     <img src="img/rasgo-6.jpg" alt="Ilustración: una mujer con camisón blanco arrodillada en un dormitorio a la luz de la luna, el rostro cubierto por el cabello" style="width: 100%; height: 100%; object-fit: cover; display: block">
+    <video class="anim" src="video/anim-rasgo-6.mp4" muted loop playsinline preload="none" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block"></video>
   </figure>
   <div style="box-sizing: border-box; padding: 56px 88px 44px 80px; display: flex; flex-direction: column; min-width: 0">
     <div style="display: flex; justify-content: space-between; align-items: center; gap: 24px"><span style="font-size: 14px; font-weight: 700; letter-spacing: 0.22em; text-transform: uppercase; color: #8C2420">Rasgo VI de IX</span><a class="pill" data-go="Main" role="link" tabindex="0" style="display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 18px 0 14px; border: 1px solid #C6B9A3; border-radius: 999px; color: #3A3630; text-decoration: none; font-size: 14px; font-weight: 600; letter-spacing: 0.04em"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="1"></rect><rect x="13.5" y="4" width="6.5" height="6.5" rx="1"></rect><rect x="4" y="13.5" width="6.5" height="6.5" rx="1"></rect><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1"></rect></svg><span>Índice</span></a></div>
@@ -332,6 +341,7 @@ body[data-dc-editor-on] .dk-ui{display:none}
 <div style="width: 1600px; height: 900px; box-sizing: border-box; background: #F4EFE6; color: #0D0C0F; font-family: Inter, system-ui, sans-serif; font-weight: 500; display: grid; grid-template-columns: 480px minmax(0, 1fr); overflow: hidden">
   <figure style="position: relative; margin: 0; height: 900px; overflow: hidden; background: #E9E2D5">
     <img src="img/rasgo-7.jpg" alt="Ilustración: un yelmo gigantesco con penacho negro en el patio de un castillo, mientras los criados huyen" style="width: 100%; height: 100%; object-fit: cover; display: block">
+    <video class="anim" src="video/anim-rasgo-7.mp4" muted loop playsinline preload="none" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block"></video>
   </figure>
   <div style="box-sizing: border-box; padding: 56px 88px 44px 80px; display: flex; flex-direction: column; min-width: 0">
     <div style="display: flex; justify-content: space-between; align-items: center; gap: 24px"><span style="font-size: 14px; font-weight: 700; letter-spacing: 0.22em; text-transform: uppercase; color: #8C2420">Rasgo VII de IX</span><a class="pill" data-go="Main" role="link" tabindex="0" style="display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 18px 0 14px; border: 1px solid #C6B9A3; border-radius: 999px; color: #3A3630; text-decoration: none; font-size: 14px; font-weight: 600; letter-spacing: 0.04em"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="1"></rect><rect x="13.5" y="4" width="6.5" height="6.5" rx="1"></rect><rect x="4" y="13.5" width="6.5" height="6.5" rx="1"></rect><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1"></rect></svg><span>Índice</span></a></div>
@@ -366,6 +376,7 @@ body[data-dc-editor-on] .dk-ui{display:none}
 <div style="width: 1600px; height: 900px; box-sizing: border-box; background: #F4EFE6; color: #0D0C0F; font-family: Inter, system-ui, sans-serif; font-weight: 500; display: grid; grid-template-columns: 380px minmax(0, 1fr); overflow: hidden">
   <figure style="position: relative; margin: 0; height: 900px; overflow: hidden; background: #E9E2D5">
     <img src="img/rasgo-8.jpg" alt="Ilustración: un folio antiguo en letra gótica junto a una ventana que se abre a un abismo de montañas" style="width: 100%; height: 100%; object-fit: cover; display: block">
+    <video class="anim" src="video/anim-rasgo-8.mp4" muted loop playsinline preload="none" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block"></video>
   </figure>
   <div style="box-sizing: border-box; padding: 52px 88px 40px 80px; display: flex; flex-direction: column; min-width: 0">
     <div style="display: flex; justify-content: space-between; align-items: center; gap: 24px"><span style="font-size: 14px; font-weight: 700; letter-spacing: 0.22em; text-transform: uppercase; color: #8C2420">Rasgo VIII de IX</span><a class="pill" data-go="Main" role="link" tabindex="0" style="display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 18px 0 14px; border: 1px solid #C6B9A3; border-radius: 999px; color: #3A3630; text-decoration: none; font-size: 14px; font-weight: 600; letter-spacing: 0.04em"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="1"></rect><rect x="13.5" y="4" width="6.5" height="6.5" rx="1"></rect><rect x="4" y="13.5" width="6.5" height="6.5" rx="1"></rect><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1"></rect></svg><span>Índice</span></a></div>
@@ -401,6 +412,7 @@ body[data-dc-editor-on] .dk-ui{display:none}
 <div style="width: 1600px; height: 900px; box-sizing: border-box; background: #F4EFE6; color: #0D0C0F; font-family: Inter, system-ui, sans-serif; font-weight: 500; display: grid; grid-template-columns: 480px minmax(0, 1fr); overflow: hidden">
   <figure style="position: relative; margin: 0; height: 900px; overflow: hidden; background: #E9E2D5">
     <img src="img/rasgo-9.jpg" alt="Ilustración: tres lápidas en un páramo con brezo; a lo lejos, dos figuras tenues" style="width: 100%; height: 100%; object-fit: cover; display: block">
+    <video class="anim" src="video/anim-rasgo-9.mp4" muted loop playsinline preload="none" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block"></video>
   </figure>
   <div style="box-sizing: border-box; padding: 56px 88px 44px 80px; display: flex; flex-direction: column; min-width: 0">
     <div style="display: flex; justify-content: space-between; align-items: center; gap: 24px"><span style="font-size: 14px; font-weight: 700; letter-spacing: 0.22em; text-transform: uppercase; color: #8C2420">Rasgo IX de IX</span><a class="pill" data-go="Main" role="link" tabindex="0" style="display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 18px 0 14px; border: 1px solid #C6B9A3; border-radius: 999px; color: #3A3630; text-decoration: none; font-size: 14px; font-weight: 600; letter-spacing: 0.04em"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="1"></rect><rect x="13.5" y="4" width="6.5" height="6.5" rx="1"></rect><rect x="4" y="13.5" width="6.5" height="6.5" rx="1"></rect><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1"></rect></svg><span>Índice</span></a></div>
@@ -677,6 +689,22 @@ class Presentacion extends Base {
     Array.prototype.forEach.call(document.querySelectorAll('.dk-slide'), (s) => {
       if (s.getAttribute('data-i') === String(i)) s.classList.add('on'); else s.classList.remove('on');
     });
+    this.playAnim(i);
+  }
+  // Ilustraciones animadas: solo se reproduce la de la lámina visible; la siguiente se carga por adelantado.
+  playAnim(i) {
+    const still = this.reduced();
+    Array.prototype.forEach.call(document.querySelectorAll('.dk-slide video.anim'), (v) => {
+      if (!v._dk) { v._dk = true; v.addEventListener('playing', () => v.classList.add('ready')); }
+      const s = v.closest('.dk-slide');
+      if (!still && s && s.getAttribute('data-i') === String(i)) {
+        v.preload = 'auto';
+        try { v.currentTime = 0; } catch (e) {}
+        const p = v.play(); if (p && p.catch) p.catch(() => {});
+      } else if (!v.paused) v.pause();
+    });
+    const nx = document.querySelector('.dk-slide[data-i="' + (i + 1) + '"] video.anim');
+    if (nx && nx.preload === 'none' && !still) { nx.preload = 'auto'; try { nx.load(); } catch (e) {} }
   }
   slideEl(i) { return this.q('.dk-slide[data-i="' + i + '"]'); }
   unlift() { Array.prototype.forEach.call(document.querySelectorAll('.dk-slide.lift, .dk-slide.ghost'), (s) => s.classList.remove('lift', 'ghost')); }
