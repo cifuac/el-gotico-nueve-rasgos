@@ -1,0 +1,899 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#020302">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%276%27 fill=%27%238C2420%27/%3E%3Cpath d=%27M8 28V15a8 9 0 0 1 16 0v13%27 fill=%27none%27 stroke=%27%23F4EFE6%27 stroke-width=%272.5%27/%3E%3C/svg%3E">
+<title>El gótico: nueve rasgos</title>
+<meta name="description" content="Presentación: el gótico en nueve rasgos y nueve ejemplos literarios, a partir de Jerrold E. Hogle.">
+<style>html,body{background:#020302}</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600;1,700&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#020302}
+a{color:#0D0C0F}a:hover{color:#8C2420}
+.row{transition:background-color .2s ease}
+.row:hover{background-color:#EAE3D6}
+.go{transition:background-color .2s ease,color .2s ease}
+.go:hover{background-color:#8C2420;color:#F4EFE6}
+.nav{transition:color .2s ease,border-color .2s ease}
+.nav:hover{color:#8C2420;border-color:#8C2420}
+[data-go]{cursor:pointer}
+.bt{transition:background-color .22s ease,border-color .22s ease,color .22s ease,box-shadow .22s ease,transform .22s ease}
+.bt .bt-ic{transition:background-color .22s ease,color .22s ease}
+.bt .bt-arr{transition:transform .22s ease}
+.bt-ghost:hover{border-color:#8C2420;background-color:rgba(255,255,255,.7)}
+.bt-ghost:hover .bt-ic{background-color:#8C2420;color:#F4EFE6}
+.bt-ghost:hover .bt-arr{transform:translateX(-3px)}
+.bt-solid:hover{background-color:#6F1B18;box-shadow:0 12px 26px -12px rgba(80,18,14,.9)}
+.bt-solid:hover .bt-arr{transform:translateX(3px)}
+.bt:active{transform:translateY(1px)}
+.pill{transition:border-color .2s ease,color .2s ease,background-color .2s ease}
+.pill:hover{border-color:#8C2420;color:#8C2420;background-color:rgba(255,255,255,.55)}
+.seg .seg-bar{transition:background-color .2s ease,transform .2s ease}
+.seg:hover .seg-bar{background-color:#8C2420;transform:scaleY(1.5)}
+.bt:focus-visible,.pill:focus-visible,.seg:focus-visible,.row:focus-visible{outline:2px solid #C9A86A;outline-offset:3px;border-radius:999px}
+.row:focus-visible{border-radius:2px}
+.dk-slide.lift{z-index:5;visibility:visible;transition:opacity .42s ease}
+.dk-slide.ghost{opacity:0}
+.dk-root{position:fixed;inset:0;overflow:hidden;background:#020302;-webkit-user-select:none;user-select:none;outline:none;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.dk-root:not(.ui) .dk-stage{cursor:none}
+.dk-view{position:absolute;left:50%;top:50%;width:100%;height:100%;transform:translate(-50%,-50%);transform-origin:50% 50%}
+.dk-stage{position:absolute;left:50%;top:50%;width:1600px;height:900px;transform:translate(-50%,-50%);transform-origin:50% 50%;overflow:hidden;background:#020302}
+.dk-slide{position:absolute;inset:0;background:#F4EFE6;visibility:hidden;z-index:1}
+.dk-slide.on{visibility:visible}
+.dk-tex{position:absolute;inset:0;width:1600px;height:900px;object-fit:cover;pointer-events:none;mix-blend-mode:multiply}
+.dk-vid{position:absolute;inset:0;width:1600px;height:900px;object-fit:cover;pointer-events:none;opacity:0;z-index:2;background:#020302}
+.dk-vid.on{opacity:1}
+.dk-vid.top{z-index:3}
+.dk-vid.fade{transition:opacity .14s linear}
+body:not([data-dc-editor-on]) .dk-root.dk-wait .dk-slide{visibility:hidden}
+.dk-ui{position:absolute;right:14px;top:14px;z-index:10;display:flex;align-items:center;padding:4px;border-radius:999px;
+  background:rgba(14,12,10,.58);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:#F4EFE6;
+  opacity:0;transition:opacity .35s ease;pointer-events:none}
+.dk-root.ui .dk-ui{opacity:1;pointer-events:auto}
+body[data-dc-editor-on] .dk-ui{display:none}
+.dk-btn{appearance:none;-webkit-appearance:none;border:0;margin:0;height:38px;border-radius:999px;cursor:pointer;color:#F4EFE6;
+  padding:0 14px 0 11px;display:flex;align-items:center;gap:8px;background:rgba(244,239,230,.12);
+  font:600 14px/1 Inter,system-ui,sans-serif;letter-spacing:.02em;white-space:nowrap;transition:background-color .2s ease}
+.dk-btn:hover{background:rgba(244,239,230,.22)}
+.dk-btn:focus-visible{outline:2px solid #C9A86A;outline-offset:1px}
+.dk-toast{position:absolute;right:14px;top:62px;max-width:min(360px,calc(100% - 28px));box-sizing:border-box;z-index:11;padding:10px 16px;border-radius:10px;
+  background:rgba(14,12,10,.84);color:#F4EFE6;font:500 14px/1.4 Inter,system-ui,sans-serif;opacity:0;transition:opacity .3s ease;pointer-events:none}
+.dk-toast.on{opacity:1}
+@media (hover: none){
+  .dk-ui{opacity:.82;pointer-events:auto;right:10px;top:10px}
+  .dk-btn{height:40px}
+  .dk-toast{top:64px;right:10px}
+  .dk-root:not(.ui) .dk-stage{cursor:auto}
+}
+@media (prefers-reduced-motion: reduce){.dk-vid{display:none}}
+@media print{.dk-vid,.dk-ui,.dk-toast{display:none !important}}
+</style>
+</head>
+<body>
+<div class="dk-root dk-wait" tabindex="0" aria-label="Presentación: El gótico, nueve rasgos">
+<div class="dk-view">
+<div class="dk-stage">
+<div class="dk-slide on" data-i="0" data-name="Main">
+<div style="width: 1600px; height: 900px; box-sizing: border-box; background: #F4EFE6; color: #0D0C0F; font-family: Inter, system-ui, sans-serif; font-weight: 500; position: relative; overflow: hidden; display: grid; grid-template-columns: 640px minmax(0, 1fr)">
+  <div style="position: relative; height: 900px">
+    <svg aria-hidden="true" width="528" height="804" viewBox="0 0 528 804" style="position: absolute; left: 82px; top: 36px">
+      <path d="M 0 804 L 0 457 A 528 528 0 0 1 264 0 A 528 528 0 0 1 528 457 L 528 804" fill="none" stroke="#8C2420" stroke-opacity="0.55" stroke-width="1"></path>
+    </svg>
+    <div style="position: absolute; left: 96px; top: 60px; width: 500px; height: 780px; clip-path: path('M 0 780 L 0 433 A 500 500 0 0 1 250 0 A 500 500 0 0 1 500 433 L 500 780 Z'); background: #E9E2D5">
+      <img src="img/portada.jpg" alt="Ilustración: ruinas de una abadía gótica a la luz de la luna, con un ventanal ojival quebrado" style="width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%; display: block">
+    </div>
+  </div>
+  <div style="box-sizing: border-box; padding: 72px 96px 64px 40px; display: flex; flex-direction: column; justify-content: space-between; min-width: 0">
+    <div style="display: flex; flex-direction: column; gap: 18px">
+      <p style="margin: 0; font-size: 14px; font-weight: 700; letter-spacing: 0.24em; text-transform: uppercase; color: #8C2420">Teoría literaria · Presentación</p>
+      <h1 style="margin: 0; font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 700; font-size: 128px; line-height: 0.9; letter-spacing: -0.02em">El gótico</h1>
+      <p style="margin: 0; font-family: 'Cormorant Garamond', Georgia, serif; font-style: italic; font-weight: 600; font-size: 38px; line-height: 1.15; color: #191714">Nueve rasgos y nueve ejemplos literarios</p>
+      <p style="margin: 0; font-size: 17.5px; line-height: 1.6; color: #3A3630">A partir de Jerrold E. Hogle, «Introducción. El gótico en la cultura occidental».</p>
+    </div>
+    <nav aria-label="Índice de rasgos" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(5, auto); grid-auto-flow: column; column-gap: 32px; align-content: start">
+      <a class="row" data-go="R1" role="link" tabindex="0" style="display: flex; align-items: baseline; gap: 14px; padding: 14px 10px; border-top: 1px solid #C6B9A3; text-decoration: none; color: #0D0C0F"><span style="flex: none; width: 36px; font-family: 'Cormorant Garamond', Georgia, serif; font-size: 24px; font-weight: 700; color: #8C2420">I</span><span style="font-size: 17.5px; line-height: 1.4">Un espacio antiguo, o que lo parece</span></a>
+      <a class="row" data-go="R2" role="link" tabindex="0" style="display: flex; align-items: baseline; gap: 14px; padding: 14px 10px; border-top: 1px solid #C6B9A3; text-decoration: none; color: #0D0C0F"><span style="flex: none; width: 36px; font-family: 'Cormorant Garamond', Georgia, serif; font-size: 24px; font-weight: 700; color: #8C2420">II</span><span style="font-size: 17.5px; line-height: 1.4">Figuras liminares que hacen volver lo reprimido</span></a>
+      <a class="row" data-go="R3" role="link" tabindex="0" style="display: flex; align-items: baseline; gap: 14px; padding: 14px 10px; border-top: 1px solid #C6B9A3; text-decoration: none; color: #0D0C0F"><span style="flex: none; width: 36px; font-family: 'Cormorant Garamond', Georgia, serif; font-size: 24px; font-weight: 700; color: #8C2420">III</span><span style="font-size: 17.5px; line-height: 1.4">Entre lo natural y lo sobrenatural; entre terror y horror</span></a>
+      <a class="row" data-go="R4" role="link" tabindex="0" style="display: flex; align-items: baseline; gap: 14px; padding: 14px 10px; border-top: 1px solid #C6B9A3; text-decoration: none; color: #0D0C0F"><span style="flex: none; width: 36px; font-family: 'Cormorant Garamond', Georgia, serif; font-size: 24px; font-weight: 700; color: #8C2420">IV</span><span style="font-size: 17.5px; line-height: 1.4">Un doble inconsciente: psíquico y social</span></a>
+      <a class="row" data-go="R5" role="link" tabindex="0" style="display: flex; align-items: baseline; gap: 14px; padding: 14px 10px; border-top: 1px solid #C6B9A3; border-bottom: 1px solid #C6B9A3; text-decoration: none; color: #0D0C0F"><span style="flex: none; width: 36px; font-family: 'Cormorant Garamond', Georgia, serif; font-size: 24px; font-weight: 700; color: #8C2420">V</span><span style="font-size: 17.5px; line-height: 1.4">El conflicto de la clase media con el pasado</span></a>
+      <a class="row" data-go="R6" role="link" tabindex="0" style="display: flex; align-items: baseline; gap: 14px; padding: 14px 10px; border-top: 1px solid #C6B9A3; text-decoration: none; color: #0D0C0F"><span style="flex: none; width: 36px; font-family: 'Cormorant Garamond', Georgia, serif; font-size: 24px; font-weight: 700; color: #8C2420">VI</span><span style="font-size: 17.5px; line-height: 1.4">La abyección y lo femenino-materno</span></a>
+      <a class="row" data-go="R7" role="link" tabindex="0" style="display: flex; align-items: baseline; gap: 14px; padding: 14px 10px; border-top: 1px solid #C6B9A3; text-decoration: none; color: #0D0C0F"><span style="flex: none; width: 36px; font-family: 'Cormorant Garamond', Georgia, serif; font-size: 24px; font-weight: 700; color: #8C2420">VII</span><span style="font-size: 17.5px; line-height: 1.4">Hibridez de géneros y de registros</span></a>
+      <a class="row" data-go="R8" role="link" tabindex="0" style="display: flex; align-items: baseline; gap: 14px; padding: 14px 10px; border-top: 1px solid #C6B9A3; text-decoration: none; color: #0D0C0F"><span style="flex: none; width: 36px; font-family: 'Cormorant Garamond', Georgia, serif; font-size: 24px; font-weight: 700; color: #8C2420">VIII</span><span style="font-size: 17.5px; line-height: 1.4">El artificio, el pasado falsificado y el terror sublime</span></a>
+      <a class="row" data-go="R9" role="link" tabindex="0" style="display: flex; align-items: baseline; gap: 14px; padding: 14px 10px; border-top: 1px solid #C6B9A3; text-decoration: none; color: #0D0C0F"><span style="flex: none; width: 36px; font-family: 'Cormorant Garamond', Georgia, serif; font-size: 24px; font-weight: 700; color: #8C2420">IX</span><span style="font-size: 17.5px; line-height: 1.4">Ambivalencia ideológica</span></a>
+      <a class="row" data-go="Obras" role="link" tabindex="0" style="display: flex; align-items: baseline; gap: 14px; padding: 14px 10px; border-top: 1px solid #C6B9A3; border-bottom: 1px solid #C6B9A3; text-decoration: none; color: #3A3630"><span style="flex: none; width: 36px; font-family: 'Cormorant Garamond', Georgia, serif; font-size: 24px; font-weight: 700; color: #4A453E">¶</span><span style="font-size: 17.5px; line-height: 1.4">Obras citadas</span></a>
+    </nav>
+    <div style="display: flex; align-items: center; justify-content: space-between; gap: 24px">
+      <p style="margin: 0; font-size: 15px; color: #4A453E">Citas verificadas en los textos originales · traducciones propias</p>
+      <a class="bt bt-solid" data-go="R1" role="link" tabindex="0" style="justify-self: end; display: inline-flex; align-items: center; gap: 16px; min-height: 58px; padding: 0 8px 0 26px; border-radius: 999px; background-color: #8C2420; color: #F4EFE6; text-decoration: none; box-shadow: 0 8px 22px -12px rgba(80, 18, 14, 0.75); max-width: 100%; box-sizing: border-box"><span style="display: flex; flex-direction: column; gap: 3px; text-align: right; min-width: 0"><span style="font-size: 11px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: #F0D9C8">Nueve rasgos</span><span style="font-size: 17px; font-weight: 600; line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">Comenzar</span></span><span class="bt-ic" style="flex: none; display: grid; place-items: center; width: 42px; height: 42px; border-radius: 999px; background-color: #F4EFE6; color: #8C2420"><svg class="bt-arr" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="M13 6l6 6-6 6"></path></svg></span></a>
+    </div>
+  </div>
+</div>
+<img class="dk-tex" src="img/papel.jpg" alt="" aria-hidden="true">
+<svg aria-hidden="true" width="1600" height="900" viewBox="0 0 1600 900" style="position: absolute; inset: 0; pointer-events: none"><polygon points="0,0 141.8,0.0 0.0,142.2" fill="#3A2A18" fill-opacity="0.05"></polygon><line x1="141.8" y1="0.0" x2="0.0" y2="142.2" stroke="#3A2A18" stroke-opacity="0.22" stroke-width="1"></line><line x1="143.2" y1="1.4" x2="1.4" y2="143.6" stroke="#FFFFFF" stroke-opacity="0.5" stroke-width="1"></line><polygon points="1600,0 1486.8,0.0 1600.0,86.8" fill="#3A2A18" fill-opacity="0.05"></polygon><line x1="1486.8" y1="0.0" x2="1600.0" y2="86.8" stroke="#3A2A18" stroke-opacity="0.22" stroke-width="1"></line><line x1="1485.4" y1="1.4" x2="1598.6" y2="88.2" stroke="#FFFFFF" stroke-opacity="0.5" stroke-width="1"></line><polygon points="1600,900 1475.2,900.0 1600.0,772.6" fill="#3A2A18" fill-opacity="0.05"></polygon><line x1="1475.2" y1="900.0" x2="1600.0" y2="772.6" stroke="#3A2A18" stroke-opacity="0.22" stroke-width="1"></line><line x1="1473.8" y1="898.6" x2="1598.6" y2="771.2" stroke="#FFFFFF" stroke-opacity="0.5" stroke-width="1"></line><polygon points="0,900 143.3,900.0 0.0,815.6" fill="#3A2A18" fill-opacity="0.05"></polygon><line x1="143.3" y1="900.0" x2="0.0" y2="815.6" stroke="#3A2A18" stroke-opacity="0.22" stroke-width="1"></line><line x1="144.7" y1="898.6" x2="1.4" y2="814.2" stroke="#FFFFFF" stroke-opacity="0.5" stroke-width="1"></line></svg>
+</div>
+<div class="dk-slide" data-i="1" data-name="R1">
+<div style="width: 1600px; height: 900px; box-sizing: border-box; background: #F4EFE6; color: #0D0C0F; font-family: Inter, system-ui, sans-serif; font-weight: 500; display: grid; grid-template-columns: 480px minmax(0, 1fr); overflow: hidden">
+  <figure style="position: relative; margin: 0; height: 900px; overflow: hidden; background: #E9E2D5">
+    <img src="img/rasgo-1.jpg" alt="Ilustración: una mansión ruinosa con una grieta en zigzag, reflejada en un estanque negro bajo una luna roja" style="width: 100%; height: 100%; object-fit: cover; display: block">
+  </figure>
+  <div style="box-sizing: border-box; padding: 56px 88px 44px 80px; display: flex; flex-direction: column; min-width: 0">
+    <div style="display: flex; justify-content: space-between; align-items: center; gap: 24px"><span style="font-size: 14px; font-weight: 700; letter-spacing: 0.22em; text-transform: uppercase; color: #8C2420">Rasgo I de IX</span><a class="pill" data-go="Main" role="link" tabindex="0" style="display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 18px 0 14px; border: 1px solid #C6B9A3; border-radius: 999px; color: #3A3630; text-decoration: none; font-size: 14px; font-weight: 600; letter-spacing: 0.04em"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="1"></rect><rect x="13.5" y="4" width="6.5" height="6.5" rx="1"></rect><rect x="4" y="13.5" width="6.5" height="6.5" rx="1"></rect><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1"></rect></svg><span>Índice</span></a></div>
+    <h2 style="margin: 22px 0 0; font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 700; font-size: 60px; line-height: 1.04; letter-spacing: -0.01em"><span style="color: #8C2420; font-style: italic; margin-right: 18px">I</span>Un espacio antiguo, o que lo parece</h2>
+    <p style="margin: 14px 0 0; font-size: 22px; line-height: 1.6; color: #1F1C18">La historia transcurre, al menos en parte, en un castillo, una abadía, una cripta o en recreaciones modernas como «una nave espacial sobrecargada o una memoria de computadora». En ese espacio se esconden «secretos del pasado (a veces del pasado reciente)» que atormentan a los personajes.</p>
+    <section style="margin-top: 22px; padding-top: 20px; border-top: 1px solid #C6B9A3">
+      <div style="display: flex; align-items: baseline; gap: 18px; flex-wrap: wrap">
+        <span style="font-size: 13.5px; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: #8C2420">Ejemplo literario</span>
+        <span style="font-family: 'Cormorant Garamond', Georgia, serif; font-size: 34px; font-weight: 700">Edgar Allan Poe, <i>«The Fall of the House of Usher»</i> (1839)</span>
+      </div>
+      <div style="margin-top: 14px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr); column-gap: 44px">
+        <div style="display: flex; flex-direction: column; gap: 16px">
+          <blockquote style="margin: 0; font-family: 'Cormorant Garamond', Georgia, serif; font-style: italic; font-weight: 600; font-size: 34px; line-height: 1.28">“Its principal feature seemed to be that of an excessive antiquity.”</blockquote>
+          <blockquote style="margin: 0; font-family: 'Cormorant Garamond', Georgia, serif; font-style: italic; font-weight: 600; font-size: 34px; line-height: 1.28">“We have put her living in the tomb!”</blockquote>
+          <p style="margin: 0; font-size: 15px; line-height: 1.5; color: #4A453E">Poe, «The Fall of the House of Usher», <i>Burton’s Gentleman’s Magazine</i>, septiembre de 1839. En español: «La caída de la casa Usher».</p>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 8px">
+          <p style="margin: 0; font-size: 12.5px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: #4A453E">Traducción propia</p>
+          <p style="margin: 0; font-size: 19.5px; line-height: 1.55; color: #1F1C18">«Su rasgo principal parecía ser el de una excesiva antigüedad.» / «¡La hemos puesto viva en la tumba!»</p>
+          <p style="margin: 14px 0 0; font-size: 12.5px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: #4A453E">Por qué lo ilustra</p>
+          <p style="margin: 0; font-size: 19.5px; line-height: 1.55; color: #1F1C18">Los campesinos llaman «House of Usher» a la familia y a la mansión a la vez. En una cripta de esa casa, Roderick y el narrador encierran a Madeline aún viva: un secreto del pasado reciente que regresa y hunde la casa en el estanque.</p>
+        </div>
+      </div>
+    </section>
+    <nav aria-label="Navegación entre diapositivas" style="margin-top: auto; padding-top: 14px; display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; column-gap: 24px"><a class="bt bt-ghost" data-go="Main" role="link" tabindex="0" style="justify-self: start; display: inline-flex; align-items: center; gap: 14px; min-height: 58px; padding: 0 24px 0 8px; border: 1px solid #C6B9A3; border-radius: 999px; background-color: rgba(255, 255, 255, 0.4); color: #1F1C18; text-decoration: none; max-width: 100%; box-sizing: border-box"><span class="bt-ic" style="flex: none; display: grid; place-items: center; width: 42px; height: 42px; border-radius: 999px; background-color: #E6DDCD; color: #8C2420"><svg class="bt-arr" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"></path><path d="M11 6l-6 6 6 6"></path></svg></span><span style="display: flex; flex-direction: column; gap: 3px; min-width: 0"><span style="font-size: 11px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: #6B645A">Volver</span><span style="font-size: 17px; font-weight: 600; line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">Portada</span></span></a><div style="display: flex; flex-direction: column; align-items: center; gap: 0"><div style="display: flex; align-items: center"><a class="seg" data-go="R1" role="link" tabindex="0" aria-label="Rasgo I" aria-current="page" style="display: grid; place-items: center; height: 40px; padding: 0 3px; text-decoration: none"><span class="seg-bar" style="display: block; width: 36px; height: 5px; border-radius: 3px; background-color: #8C2420"></span></a><a class="seg" data-go="R2" role="link" tabindex="0" aria-label="Rasgo II" style="display: grid; place-items: center; height: 40px; padding: 0 3px; text-decoration: none"><span class="seg-bar" style="display: block; width: 22px; height: 5px; border-radius: 3px; background-color: #CFC3AE"></span></a><a class="seg" data-go="R3" role="link" tabindex="0" aria-label="Rasgo III" style="display: grid; place-items: center; height: 40px; padding: 0 3px; text-decoration: none"><span class="seg-bar" style="display: block; width: 22px; height: 5px; border-radius: 3px; background-color: #CFC3AE"></span></a><a class="seg" data-go="R4" role="link" tabindex="0" aria-label="Rasgo IV" style="display: grid; place-items: center; height: 40px; padding: 0 3px; text-decoration: none"><span class="seg-bar" style="display: block; width: 22px; height: 5px; border-radius: 3px; background-color: #CFC3AE"></span></a><a class="seg" data-go="R5" role="link" tabindex="0" aria-label="Rasgo V" style="display: grid; place-items: center; height: 40px; padding: 0 3px; text-decoration: none"><span class="seg-bar" style="display: block; width: 22px; height: 5px; border-radius: 3px; background-color: #CFC3AE"></span></a><a class="seg" data-go="R6" role="link" tabindex="0" aria-label="Rasgo VI" style="display: grid; place-items: center; height: 40px; padding: 0 3px; text-decoration: none"><span class="seg-bar" style="display: block; width: 22px; height: 5px; border-radius: 3px; background-color: #CFC3AE"></span></a><a class="seg" data-go="R7" role="link" tabindex="0" aria-label="Rasgo VII" style="display: grid; place-items: center; height: 40px; padding: 0 3px; text-decoration: none"><span class="seg-bar" style="display: block; width: 22px; height: 5px; border-radius: 3px; background-color: #CFC3AE"></span></a><a class="seg" data-go="R8" role="link" tabindex="0" aria-label="Rasgo VIII" style="display: grid; place-items: center; height: 40px; padding: 0 3px; text-decoration: none"><span class="seg-bar" style="display: block; width: 22px; height: 5px; border-radius: 3px; background-color: #CFC3AE"></span></a><a class="seg" data-go="R9" role="link" tabindex="0" aria-label="Rasgo IX" style="display: grid; place-items: center; height: 40px; padding: 0 3px; text-decoration: none"><span class="seg-bar" style="display: block; width: 22px; height: 5px; border-radius: 3px; background-color: #CFC3AE"></span></a></div><span style="font-size: 13px; font-weight: 600; letter-spacing: 0.22em; color: #5A544B">01 / 09</span></div><a class="bt bt-solid" data-go="R2" role="link" tabindex="0" style="justify-self: end; display: inline-flex; align-items: center; gap: 16px; min-height: 58px; padding: 0 8px 0 26px; border-radius: 999px; background-color: #8C2420; color: #F4EFE6; text-decoration: none; box-shadow: 0 8px 22px -12px rgba(80, 18, 14, 0.75); max-width: 100%; box-sizing: border-box"><span style="display: flex; flex-direction: column; gap: 3px; text-align: right; min-width: 0"><span style="font-size: 11px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: #F0D9C8">Siguiente</span><span style="font-size: 17px; font-weight: 600; line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">Figuras liminares</span></span><span class="bt-ic" style="flex: none; display: grid; place-items: center; width: 42px; height: 42px; border-radius: 999px; background-color: #F4EFE6; color: #8C2420"><svg class="bt-arr" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="M13 6l6 6-6 6"></path></svg></span></a></nav>
+  </div>
+</div>
+<img class="dk-tex" src="img/papel.jpg" alt="" aria-hidden="true">
+<svg aria-hidden="true" width="1600" height="900" viewBox="0 0 1600 900" style="position: absolute; inset: 0; pointer-events: none"><polygon points="0,0 146.3,0.0 0.0,100.0" fill="#3A2A18" fill-opacity="0.05"></polygon><line x1="146.3" y1="0.0" x2="0.0" y2="100.0" stroke="#3A2A18" stroke-opacity="0.22" stroke-width="1"></line><line x1="147.7" y1="1.4" x2="1.4" y2="101.4" stroke="#FFFFFF" stroke-opacity="0.5" stroke-width="1"></line><polygon points="1600,0 1497.2,0.0 1600.0,95.0" fill="#3A2A18" fill-opacity="0.05"></polygon><line x1="1497.2" y1="0.0" x2="1600.0" y2="95.0" stroke="#3A2A18" stroke-opacity="0.22" stroke-width="1"></line><line x1="1495.8" y1="1.4" x2="1598.6" y2="96.4" stroke="#FFFFFF" stroke-opacity="0.5" stroke-width="1"></line><polygon points="1600,900 1516.9,900.0 1600.0,750.9" fill="#3A2A18" fill-opacity="0.05"></polygon><line x1="1516.9" y1="900.0" x2="1600.0" y2="750.9" stroke="#3A2A18" stroke-opacity="0.22" stroke-width="1"></line><line x1="1515.5" y1="898.6" x2="1598.6" y2="749.5" stroke="#FFFFFF" stroke-opacity="0.5" stroke-width="1"></line><polygon points="0,900 96.1,900.0 0.0,806.2" fill="#3A2A18" fill-opacity="0.05"></polygon><line x1="96.1" y1="900.0" x2="0.0" y2="806.2" stroke="#3A2A18" stroke-opacity="0.22" stroke-width="1"></line><line x1="97.5" y1="898.6" x2="1.4" y2="804.8" stroke="#FFFFFF" stroke-opacity="0.5" stroke-width="1"></line></svg>
+</div>
+<div class="dk-slide" data-i="2" data-name="R2">
+<div style="width: 1600px; height: 900px; box-sizing: border-box; background: #F4EFE6; color: #0D0C0F; font-family: Inter, system-ui, sans-serif; font-weight: 500; display: grid; grid-template-columns: 480px minmax(0, 1fr); overflow: hidden">
+  <figure style="position: relative; margin: 0; height: 900px; overflow: hidden; background: #E9E2D5">
+    <img src="img/rasgo-2.jpg" alt="Ilustración: caballeros esqueléticos cabalgan por un monte nevado junto a una capilla en ruinas" style="width: 100%; height: 100%; object-fit: cover; display: block">
+  </figure>
+  <div style="box-sizing: border-box; padding: 56px 88px 44px 80px; display: flex; flex-direction: column; min-width: 0">
+    <div style="display: flex; justify-content: space-between; align-items: center; gap: 24px"><span style="font-size: 14px; font-weight: 700; letter-spacing: 0.22em; text-transform: uppercase; color: #8C2420">Rasgo II de IX</span><a class="pill" data-go="Main" role="link" tabindex="0" style="display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 18px 0 14px; border: 1px solid #C6B9A3; border-radius: 999px; color: #3A3630; text-decoration: none; font-size: 14px; font-weight: 600; letter-spacing: 0.04em"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="1"></rect><rect x="13.5" y="4" width="6.5" height="6.5" rx="1"></rect><rect x="4" y="13.5" width="6.5" height="6.5" rx="1"></rect><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1"></rect></svg><span>Índice</span></a></div>
+    <h2 style="margin: 22px 0 0; font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 700; font-size: 60px; line-height: 1.04; letter-spacing: -0.01em"><span style="color: #8C2420; font-style: italic; margin-right: 18px">II</span>Figuras liminares que hacen volver lo reprimido</h2>
+    <p style="margin: 14px 0 0; font-size: 22px; line-height: 1.6; color: #1F1C18">Fantasmas, espectros o monstruos que mezclan «rasgos de diferentes ámbitos de la existencia, a menudo vida y muerte» emergen del espacio antiguo, o lo invaden, «para manifestar crímenes o conflictos sin resolver que ya no pueden ser ocultados».</p>
+    <section style="margin-top: 22px; padding-top: 20px; border-top: 1px solid #C6B9A3">
+      <div style="display: flex; align-items: baseline; gap: 18px; flex-wrap: wrap">
+        <span style="font-size: 13.5px; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: #8C2420">Ejemplo literario</span>
+        <span style="font-family: 'Cormorant Garamond', Georgia, serif; font-size: 32px; font-weight: 700">Gustavo Adolfo Bécquer, <i>«El monte de las ánimas»</i> (1861)</span>
+      </div>
+      <div style="margin-top: 14px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr); column-gap: 44px">
+        <div style="display: flex; flex-direction: column; gap: 16px">
+          <blockquote style="margin: 0; font-family: 'Cormorant Garamond', Georgia, serif; font-style: italic; font-weight: 600; font-size: 29.5px; line-height: 1.28">“…en cuyo atrio se enterraron juntos amigos y enemigos…”</blockquote>
+          <blockquote style="margin: 0; font-family: 'Cormorant Garamond', Georgia, serif; font-style: italic; font-weight: 600; font-size: 29.5px; line-height: 1.28">“…las ánimas de los muertos, envueltas en jirones de sus sudarios, corren como en una cacería fantástica por entre las breñas y los zarzales.”</blockquote>
+          <p style="margin: 0; font-size: 15px; line-height: 1.5; color: #4A453E">Parte I. Texto de <i>Obras</i>, t. II (Madrid, Fernando Fe, 1885), con ortografía modernizada.</p>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 8px">
+          <p style="margin: 0; font-size: 12.5px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: #4A453E">Por qué lo ilustra</p>
+          <p style="margin: 0; font-size: 18px; line-height: 1.55; color: #1F1C18">Templarios y nobles de Soria se enfrentaron en una cacería que «no fue una cacería, fue una batalla espantosa», y quedaron enterrados juntos en el atrio de la capilla. Ese conflicto sin resolver vuelve cada Noche de Difuntos como esqueletos que cazan. La banda azul de Beatriz, que aparece «sangrienta y desgarrada» sobre su reclinatorio, prueba que los muertos han cruzado al mundo de los vivos.</p>
+        </div>
+      </div>
+    </section>
+    <nav aria-label="Navegación entre diapositivas" style="margin-top: auto; padding-top: 14px; display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; column-gap: 24px"><a class="bt bt-ghost" data-go="R1" role="link" tabindex="0" style="justify-self: start; display: inline-flex; align-items: center; gap: 14px; min-height: 58px; padding: 0 24px 0 8px; border: 1px solid #C6B9A3; border-radius: 999px; background-color: rgba(255, 255, 255, 0.4); color: #1F1C18; text-decoration: none; max-width: 100%; box-sizing: border-box"><span class="bt-ic" style="flex: none; display: grid; place-items: center; width: 42px; height: 42px; border-radius: 999px; background-color: #E6DDCD; color: #8C2420"><svg class="bt-arr" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"></path><path d="M11 6l-6 6 6 6"></path></svg></span><span style="display: flex; flex-direction: column; gap: 3px; min-width: 0"><span style="font-size: 11px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: #6B645A">Anterior</span><span style="font-size: 17px; font-weight: 600; line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">Un espacio antiguo</span></span></a><div style="display: flex; flex-direction: column; align-items: center; gap: 0"><div style="display: flex; align-items: center"><a class="seg" data-go="R1" role="link" tabindex="0" aria-label="Rasgo I" style="display: grid; place-items: center; height: 40px; padding: 0 3px; text-decoration: none"><span class="seg-bar" style="display: block; width: 22px; height: 5px; border-radius: 3px; background-color: #CFC3AE"></span></a><a class="seg" data-go="R2" role="link" tabindex="0" aria-label="Rasgo II" aria-current="page" style="display: grid; place-items: center; height: 40px; padding: 0 3px; text-decoration: none"><span class="seg-bar" style="display: block; width: 36px; height: 5px; border-radius: 3px; background-color: #8C2420"></span></a><a class="seg" data-go="R3" role="link" tabindex="0" aria-label="Rasgo III" style="display: grid; place-items: center; height: 40px; padding: 0 3px; text-decoration: none"><span class="seg-bar" style="display: block; width: 22px; height: 5px; border-radius: 3px; background-color: #CFC3AE"></span></a><a class="seg" data-go="R4" role="link" tabindex="0" aria-label="Rasgo IV" style="display: grid; place-items: center; height: 40px; padding: 0 3px; text-decoration: none"><span class="seg-bar" style="display: block; width: 22px; height: 5px; border-radius: 3px; background-color: #CFC3AE"></span></a><a class="seg" data-go="R5" role="link" tabindex="0" aria-label="Rasgo V" style="display: grid; place-items: center; height: 40px; padding: 0 3px; text-decoration: none"><span class="seg-bar" style="display: block; width: 22px; height: 5px; border-radius: 3px; background-color: #CFC3AE"></span></a><a class="seg" data-go="R6" role="link" tabindex="0" aria-label="Rasgo VI" style="display: grid; place-items: center; height: 40px; padding: 0 3px; text-decoration: none"><span class="seg-bar" style="display: block; width: 22px; height: 5px; border-radius: 3px; background-color: #CFC3AE"></span></a><a class="seg" data-go="R7" role="link" tabindex="0" aria-label="Rasgo VII" style="display: grid; place-items: center; height: 40px; padding: 0 3px; text-decoration: none"><span class="seg-bar" style="display: block; width: 22px; height: 5px; border-radius: 3px; background-color: #CFC3AE"></span></a><a class="seg" data-go="R8" role="link" tabindex="0" aria-label="Rasgo VIII" style="display: grid; place-items: center; height: 40px; padding: 0 3px; text-decoration: none"><span class="seg-bar" style="display: block; width: 22px; height: 5px; border-radius: 3px; background-color: #CFC3AE"></span></a><a class="seg" data-go="R9" role="link" tabindex="0" aria-label="Rasgo IX" style="display: grid; place-items: center; height: 40px; padding: 0 3px; text-decoration: none"><span class="seg-bar" style="display: block; width: 22px; height: 5px; border-radius: 3px; background-color: #CFC3AE"></span></a></div><span style="font-size: 13px; font-weight: 600; letter-spacing: 0.22em; color: #5A544B">02 / 09</span></div><a class="bt bt-solid" data-go="R3" role="link" tabindex="0" style="justify-self: end; display: inline-flex; align-items: center; gap: 16px; min-height: 58px; padding: 0 8px 0 26px; border-radius: 999px; background-color: #8C2420; color: #F4EFE6; text-decoration: none; box-shadow: 0 8px 22px -12px rgba(80, 18, 14, 0.75); max-width: 100%; box-sizing: border-box"><span style="display: flex; flex-direction: column; gap: 3px; text-align: right; min-width: 0"><span style="font-size: 11px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: #F0D9C8">Siguiente</span><span style="font-size: 17px; font-weight: 600; line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">Terror y horror</span></span><span class="bt-ic" style="flex: none; display: grid; place-items: center; width: 42px; height: 42px; border-radius: 999px; background-color: #F4EFE6; color: #8C2420"><svg class="bt-arr" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="M13 6l6 6-6 6"></path></svg></span></a></nav>
+  </div>
+</div>
+<img class="dk-tex" src="img/papel.jpg" alt="" aria-hidden="true">
+<svg aria-hidden="true" width="1600" height="900" viewBox="0 0 1600 900" style="position: absolute; inset: 0; pointer-events: none"><polygon points="0,0 130.6,0.0 0.0,131.3" fill="#3A2A18" fill-opacity="0.05"></polygon><line x1="130.6" y1="0.0" x2="0.0" y2="131.3" stroke="#3A2A18" stroke-opacity="0.22" stroke-width="1"></line><line x1="132.0" y1="1.4" x2="1.4" y2="132.7" stroke="#FFFFFF" stroke-opacity="0.5" stroke-width="1"></line><polygon points="1600,0 1513.2,0.0 1600.0,86.7" fill="#3A2A18" fill-opacity="0.05"></polygon><line x1="1513.2" y1="0.0" x2="1600.0" y2="86.7" stroke="#3A2A18" stroke-opacity="0.22" stroke-width="1"></line><line x1="1511.8" y1="1.4" x2="1598.6" y2="88.1" stroke="#FFFFFF" stroke-opacity="0.5" stroke-width="1"></line><polygon points="1600,900 1474.0,900.0 1600.0,757.4" fill="#3A2A18" fill-opacity="0.05"></polygon><line x1="1474.0" y1="900.0" x2="1600.0" y2="757.4" stroke="#3A2A18" stroke-opacity="0.22" stroke-width="1"></line><line x1="1472.6" y1="898.6" x2="1598.6" y2="756.0" stroke="#FFFFFF" stroke-opacity="0.5" stroke-width="1"></line><polygon points="0,900 99.4,900.0 0.0,815.8" fill="#3A2A18" fill-opacity="0.05"></polygon><line x1="99.4" y1="900.0" x2="0.0" y2="815.8" stroke="#3A2A18" stroke-opacity="0.22" stroke-width="1"></line><line x1="100.8" y1="898.6" x2="1.4" y2="814.4" stroke="#FFFFFF" stroke-opacity="0.5" stroke-width="1"></line></svg>
+</div>
+<div class="dk-slide" data-i="3" data-name="R3">
+<div style="width: 1600px; height: 900px; box-sizing: border-box; background: #F4EFE6; color: #0D0C0F; font-family: Inter, system-ui, sans-serif; font-weight: 500; display: grid; grid-template-columns: 380px minmax(0, 1fr); overflow: hidden">
+  <figure style="position: relative; margin: 0; height: 900px; overflow: hidden; background: #E9E2D5">
+    <img src="img/rasgo-3.jpg" alt="Ilustración: una joven con vestido blanco extiende la mano hacia un cuadro cubierto por un velo negro, a la luz de una vela" style="width: 100%; height: 100%; object-fit: cover; display: block">
+  </figure>
+  <div style="box-sizing: border-box; padding: 52px 88px 40px 80px; display: flex; flex-direction: column; min-width: 0">
+    <div style="display: flex; justify-content: space-between; align-items: center; gap: 24px"><span style="font-size: 14px; font-weight: 700; letter-spacing: 0.22em; text-transform: uppercase; color: #8C2420">Rasgo III de IX</span><a class="pill" data-go="Main" role="link" tabindex="0" style="display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 18px 0 14px; border: 1px solid #C6B9A3; border-radius: 999px; color: #3A3630; text-decoration: none; font-size: 14px; font-weight: 600; letter-spacing: 0.04em"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="1"></rect><rect x="13.5" y="4" width="6.5" height="6.5" rx="1"></rect><rect x="4" y="13.5" width="6.5" height="6.5" rx="1"></rect><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1"></rect></svg><span>Índice</span></a></div>
+    <h2 style="margin: 20px 0 0; font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 700; font-size: 46px; line-height: 1.04; letter-spacing: -0.01em"><span style="color: #8C2420; font-style: italic; margin-right: 18px">III</span>Entre lo natural y lo sobrenatural; entre terror y horror</h2>
+    <p style="margin: 12px 0 0; font-size: 19px; line-height: 1.6; color: #1F1C18">El gótico juega entre «las leyes terrenales de la realidad convencional y las posibilidades de lo sobrenatural». En un extremo del continuo, el terror mantiene la amenaza «fuera de la vista o en las sombras»; en el otro, el horror confronta con «la violencia explícita de la disolución física o psicológica».</p>
+    <section style="margin-top: 18px; padding-top: 16px; border-top: 1px solid #C6B9A3; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 48px">
+      <div style="display: flex; flex-direction: column; gap: 10px">
+        <p style="margin: 0; font-size: 13.5px; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: #8C2420">Terror · Ann Radcliffe</p>
+        <p style="margin: 0; font-family: 'Cormorant Garamond', Georgia, serif; font-size: 26px; font-weight: 700"><i>The Mysteries of Udolpho</i> (1794)</p>
+        <blockquote style="margin: 0; font-family: 'Cormorant Garamond', Georgia, serif; font-style: italic; font-weight: 600; font-size: 24.5px; line-height: 1.3">“…lifted the veil; but instantly let it fall—perceiving that what it had concealed was no picture, and, before she could leave the chamber, she dropped senseless on the floor.”</blockquote>
+        <p style="margin: 0; font-size: 16.5px; line-height: 1.55; color: #1F1C18">«…alzó el velo, pero al instante lo dejó caer: lo que ocultaba no era un cuadro, y antes de poder salir de la estancia cayó desvanecida al suelo.»</p>
+        <p style="margin: 0; font-size: 14.5px; line-height: 1.5; color: #4A453E">Vol. II, cap. VI. Lo que vio no se dice hasta el vol. IV, cap. XVII, donde se explica: «was not human, but formed of wax». Lo sobrenatural se disuelve en lo natural.</p>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 10px">
+        <p style="margin: 0; font-size: 13.5px; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: #8C2420">Horror · Matthew G. Lewis</p>
+        <p style="margin: 0; font-family: 'Cormorant Garamond', Georgia, serif; font-size: 26px; font-weight: 700"><i>The Monk</i> (1796)</p>
+        <blockquote style="margin: 0; font-family: 'Cormorant Garamond', Georgia, serif; font-style: italic; font-weight: 600; font-size: 24.5px; line-height: 1.3">“The Eagles of the rock tore his flesh piecemeal, and dug out his eyeballs with their crooked beaks.”</blockquote>
+        <p style="margin: 0; font-size: 16.5px; line-height: 1.55; color: #1F1C18">«Las águilas de la roca le desgarraron la carne a pedazos y le arrancaron los ojos con sus picos curvos.»</p>
+        <p style="margin: 0; font-size: 14.5px; line-height: 1.5; color: #4A453E">Capítulo final. Aquí el demonio es real y el castigo de Ambrosio se narra sin velo: disolución física explícita.</p>
+      </div>
+      <div style="grid-column: 1 / -1; margin-top: 20px; padding-top: 16px; border-top: 1px solid #C6B9A3; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 48px">
+        <p style="margin: 0; font-family: 'Cormorant Garamond', Georgia, serif; font-style: italic; font-size: 20.5px; line-height: 1.35">“Terror and horror are so far opposite, that the first expands the soul, and awakens the faculties to a high degree of life; the other contracts, freezes, and nearly annihilates them.”</p>
+        <p style="margin: 0; font-size: 14.5px; line-height: 1.5; color: #3A3630">La propia Radcliffe trazó la distinción en «On the Supernatural in Poetry», <i>The New Monthly Magazine</i>, vol. 16 (1826): el terror «expande el alma»; el horror «contrae, congela y casi aniquila» las facultades.</p>
+      </div>
+    </section>
+    <nav aria-label="Navegación entre diapositivas" style="margin-top: auto; padding-top: 14px; display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; column-gap: 24px"><a class="bt bt-ghost" data-go="R2" role="link" tabindex="0" style="justify-self: start; display: inline-flex; align-items: center; gap: 14px; min-height: 58px; padding: 0 24px 0 8px; border: 1px solid #C6B9A3; border-radius: 999px; background-color: rgba(255, 255, 255, 0.4); color: #1F1C18; text-decoration: none; max-width: 100%; box-sizing: border-box"><span class="bt-ic" style="flex: none; display: grid; place-items: center; width: 42px; height: 42px; border-radius: 999px; background-color: #E6DDCD; color: #8C2420"><svg class="bt-arr" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"></path><path d="M11 6l-6 6 6 6"></path></svg></span><span style="display: flex; flex-direction: column; gap: 3px; min-width: 0"><span style="font-size: 11px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: #6B645A">Anterior</span><span style="font-size: 17px; font-weight: 600; line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">Figuras liminares</span></span></a><div style="display: flex; flex-direction: column; align-items: center; gap: 0"><div style="display: flex; align-items: center"><a class="seg" data-go="R1" role="link" tabindex="0" aria-label="Rasgo I" style="display: grid; place-items: center; height: 40px; padding: 0 3px; text-decoration: none"><span class="seg-bar" style="display: block; width: 22px; height: 5px; border-radius: 3px; background-color: #CFC3AE"></span></a><a class="seg" data-go="R2" role="link" tabindex="0" aria-label="Rasgo II" style="display: grid; place-items: center; height: 40px; padding: 0 3px; text-decoration: none"><span class="seg-bar" style="display: block; width: 22px; height: 5px; border-radius: 3px; background-color: #CFC3AE"></span></a><a class="seg" data-go="R3" role="link" tabindex="0" aria-label="Rasgo III" aria-current="page" style="display: grid; place-items: center; height: 40px; padding: 0 3px; text-decoration: none"><span class="seg-bar" style="display: block; width: 36px; height: 5px; border-radius: 3px; background-color: #8C2420"></span></a><a class="seg" data-go="R4" role="link" tabindex="0" aria-label="Rasgo IV" style="display: grid; place-items: center; height: 40px; padding: 0 3px; text-decoration: none"><span class="seg-bar" style="display: block; width: 22px; height: 5px; border-radius: 3px; background-color: #CFC3AE"></span></a><a class="seg" data-go="R5" role="link" tabindex="0" aria-label="Rasgo V" style="display: grid; place-items: center; height: 40px; padding: 0 3px; text-decoration: none"><span class="seg-bar" style="display: block; width: 22px; height: 5px; border-radius: 3px; background-color: #CFC3AE"></span></a><a class="seg" data-go="R6" role="link" tabindex="0" aria-label="Rasgo VI" style="display: grid; place-items: center; height: 40px; padding: 0 3px; text-decoration: none"><span class="seg-bar" style="display: block; width: 22px; height: 5px; border-radius: 3px; background-color: #CFC3AE"></span></a><a class="seg" data-go="R7" role="link" tabindex="0" aria-label="Rasgo VII" style="display: grid; place-items: center; height: 40px; padding: 0 3px; text-decoration: none"><span class="seg-bar" style="display: block; width: 22px; height: 5px; border-radius: 3px; background-color: #CFC3AE"></span></a><a class="seg" data-go="R8" role="link" tabindex="0" aria-label="Rasgo VIII" style="display: grid; place-items: center; height: 40px; padding: 0 3px; text-decoration: none"><span class="seg-bar" style="display: block; width: 22px; height: 5px; border-radius: 3px; background-color: #CFC3AE"></span></a><a class="seg" data-go="R9" role="link" tabindex="0" aria-label="Rasgo IX" style="display: grid; place-items: center; height: 40px; padding: 0 3px; text-decoration: none"><span class="seg-bar" style="display: block; width: 22px; height: 5px; border-radius: 3px; background-color: #CFC3AE"></span></a></div><span style="font-size: 13px; font-weight: 600; letter-spacing: 0.22em; color: #5A544B">03 / 09</span></div><a class="bt bt-solid" data-go="R4" role="link" tabindex="0" style="justify-self: end; display: inline-flex; align-items: center; gap: 16px; min-height: 58px; padding: 0 8px 0 26px; border-radius: 999px; background-color: #8C2420; color: #F4EFE6; text-decoration: none; box-shadow: 0 8px 22px -12px rgba(80, 18, 14, 0.75); max-width: 100%; box-sizing: border-box"><span style="display: flex; flex-direction: column; gap: 3px; text-align: right; min-width: 0"><span style="font-size: 11px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: #F0D9C8">Siguiente</span><span style="font-size: 17px; font-weight: 600; line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">Un doble inconsciente</span></span><span class="bt-ic" style="flex: none; display: grid; place-items: center; width: 42px; height: 42px; border-radius: 999px; background-color: #F4EFE6; color: #8C2420"><svg class="bt-arr" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="M13 6l6 6-6 6"></path></svg></span></a></nav>
+  </div>
+</div>
+<img class="dk-tex" src="img/papel.jpg" alt="" aria-hidden="true">
+<svg aria-hidden="true" width="1600" height="900" viewBox="0 0 1600 900" style="position: absolute; inset: 0; pointer-events: none"><polygon points="0,0 131.7,0.0 0.0,110.7" fill="#3A2A18" fill-opacity="0.05"></polygon><line x1="131.7" y1="0.0" x2="0.0" y2="110.7" stroke="#3A2A18" stroke-opacity="0.22" stroke-width="1"></line><line x1="133.1" y1="1.4" x2="1.4" y2="112.1" stroke="#FFFFFF" stroke-opacity="0.5" stroke-width="1"></line><polygon points="1600,0 1454.6,0.0 1600.0,101.2" fill="#3A2A18" fill-opacity="0.05"></polygon><line x1="1454.6" y1="0.0" x2="1600.0" y2="101.2" stroke="#3A2A18" stroke-opacity="0.22" stroke-width="1"></line><line x1="1453.2" y1="1.4" x2="1598.6" y2="102.6" stroke="#FFFFFF" stroke-opacity="0.5" stroke-width="1"></line><polygon points="1600,900 1431.2,900.0 1600.0,800.0" fill="#3A2A18" fill-opacity="0.05"></polygon><line x1="1431.2" y1="900.0" x2="1600.0" y2="800.0" stroke="#3A2A18" stroke-opacity="0.22" stroke-width="1"></line><line x1="1429.8" y1="898.6" x2="1598.6" y2="798.6" stroke="#FFFFFF" stroke-opacity="0.5" stroke-width="1"></line><polygon points="0,900 165.1,900.0 0.0,767.6" fill="#3A2A18" fill-opacity="0.05"></polygon><line x1="165.1" y1="900.0" x2="0.0" y2="767.6" stroke="#3A2A18" stroke-opacity="0.22" stroke-width="1"></line><line x1="166.5" y1="898.6" x2="1.4" y2="766.2" stroke="#FFFFFF" stroke-opacity="0.5" stroke-width="1"></line></svg>
+</div>
+<div class="dk-slide" data-i="4" data-name="R4">
+<div style="width: 1600px; height: 900px; box-sizing: border-box; background: #F4EFE6; color: #0D0C0F; font-family: Inter, system-ui, sans-serif; font-weight: 500; display: grid; grid-template-columns: 480px minmax(0, 1fr); overflow: hidden">
+  <figure style="position: relative; margin: 0; height: 900px; overflow: hidden; background: #E9E2D5">
+    <img src="img/rasgo-4.jpg" alt="Ilustración: un caballero victoriano en una calle de Londres con niebla; su sombra en el muro es otra figura, encorvada" style="width: 100%; height: 100%; object-fit: cover; display: block">
+  </figure>
+  <div style="box-sizing: border-box; padding: 56px 88px 44px 80px; display: flex; flex-direction: column; min-width: 0">
+    <div style="display: flex; justify-content: space-between; align-items: center; gap: 24px"><span style="font-size: 14px; font-weight: 700; letter-spacing: 0.22em; text-transform: uppercase; color: #8C2420">Rasgo IV de IX</span><a class="pill" data-go="Main" role="link" tabindex="0" style="display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 18px 0 14px; border: 1px solid #C6B9A3; border-radius: 999px; color: #3A3630; text-decoration: none; font-size: 14px; font-weight: 600; letter-spacing: 0.04em"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="1"></rect><rect x="13.5" y="4" width="6.5" height="6.5" rx="1"></rect><rect x="4" y="13.5" width="6.5" height="6.5" rx="1"></rect><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1"></rect></svg><span>Índice</span></a></div>
+    <h2 style="margin: 22px 0 0; font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 700; font-size: 60px; line-height: 1.04; letter-spacing: -0.01em"><span style="color: #8C2420; font-style: italic; margin-right: 18px">IV</span>Un doble inconsciente</h2>
+    <p style="margin: 14px 0 0; font-size: 22px; line-height: 1.6; color: #1F1C18">Uno es psíquico: lo «psicológicamente enterrado», que Freud concebirá como «el mundo subterráneo arcaico del ser». El otro es social e histórico: «profundos dilemas sociales e históricos» que aterran más cuanto más se intenta ocultarlos.</p>
+    <section style="margin-top: 22px; padding-top: 20px; border-top: 1px solid #C6B9A3">
+      <div style="display: flex; align-items: baseline; gap: 18px; flex-wrap: wrap">
+        <span style="font-size: 13.5px; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: #8C2420">Ejemplo literario</span>
+        <span style="font-family: 'Cormorant Garamond', Georgia, serif; font-size: 30px; font-weight: 700">Robert Louis Stevenson, <i>Strange Case of Dr Jekyll and Mr Hyde</i> (1886)</span>
+      </div>
+      <div style="margin-top: 14px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr); column-gap: 44px">
+        <div style="display: flex; flex-direction: column; gap: 16px">
+          <div style="display: flex; flex-direction: column; gap: 4px">
+            <p style="margin: 0; font-size: 12.5px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: #4A453E">Psíquico</p>
+            <blockquote style="margin: 0; font-family: 'Cormorant Garamond', Georgia, serif; font-style: italic; font-weight: 600; font-size: 30px; line-height: 1.28">“…man is not truly one, but truly two.”</blockquote>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 4px">
+            <p style="margin: 0; font-size: 12.5px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: #4A453E">Social</p>
+            <blockquote style="margin: 0; font-family: 'Cormorant Garamond', Georgia, serif; font-style: italic; font-weight: 600; font-size: 25.5px; line-height: 1.28">“…my imperious desire to carry my head high, and wear a more than commonly grave countenance before the public. Hence it came about that I concealed my pleasures…”</blockquote>
+          </div>
+          <p style="margin: 0; font-size: 15px; line-height: 1.5; color: #4A453E">Capítulo final, «Henry Jekyll’s Full Statement of the Case». En español: <i>El extraño caso del Dr. Jekyll y Mr. Hyde</i>.</p>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 8px">
+          <p style="margin: 0; font-size: 12.5px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: #4A453E">Traducción propia</p>
+          <p style="margin: 0; font-size: 17.5px; line-height: 1.55; color: #1F1C18">«…el hombre no es verdaderamente uno, sino verdaderamente dos.» / «…mi imperioso deseo de llevar la cabeza alta y mostrar ante el público un semblante más grave de lo común. De ahí que ocultara mis placeres…»</p>
+          <p style="margin: 14px 0 0; font-size: 12.5px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: #4A453E">Por qué lo ilustra</p>
+          <p style="margin: 0; font-size: 17.5px; line-height: 1.55; color: #1F1C18">Jekyll reconoce en sí mismo la «primitive duality of man»: el inconsciente psíquico. Pero la división nace también de la respetabilidad pública que lo obliga a esconder; lo escondido regresa con cuerpo propio, Hyde.</p>
+        </div>
+      </div>
+    </section>
+    <nav aria-label="Navegación entre diapositivas" style="margin-top: auto; padding-top: 14px; display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; column-gap: 24px"><a class="bt bt-ghost" data-go="R3" role="link" tabindex="0" style="justify-self: start; display: inline-flex; align-items: center; gap: 14px; min-height: 58px; padding: 0 24px 0 8px; border: 1px solid #C6B9A3; border-radius: 999px; background-color: rgba(255, 255, 255, 0.4); color: #1F1C18; text-decoration: none; max-width: 100%; box-sizing: border-box"><span class="bt-ic" style="flex: none; display: grid; place-items: center; width: 42px; height: 42px; border-radius: 999px; background-color: #E6DDCD; color: #8C2420"><svg class="bt-arr" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"></path><path d="M11 6l-6 6 6 6"></path></svg></span><span style="display: flex; flex-direction: column; gap: 3px; min-width: 0"><span style="font-size: 11px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: #6B645A">Anterior</span><span style="font-size: 17px; font-weight: 600; line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">Terror y horror</span></span></a><div style="display: flex; flex-direction: column; align-items: center; gap: 0"><div style="display: flex; align-items: center"><a class="seg" data-go="R1" role="link" tabindex="0" aria-label="Rasgo I" style="display: grid; place-items: center; height: 40px; padding: 0 3px; text-decoration: none"><span class="seg-bar" style="display: block; width: 22px; height: 5px; border-radius: 3px; background-color: #CFC3AE"></span></a><a class="seg" data-go="R2" role="link" tabindex="0" aria-label="Rasgo II" style="display: grid; place-items: center; height: 40px; padding: 0 3px; text-decoration: none"><span class="seg-bar" style="display: block; width: 22px; height: 5px; border-radius: 3px; background-color: #CFC3AE"></span></a><a class="seg" data-go="R3" role="link" tabindex="0" aria-label="Rasgo III" style="display: grid; place-items: center; height: 40px; padding: 0 3px; text-decoration: none"><span class="seg-bar" style="display: block; width: 22px; height: 5px; border-radius: 3px; background-color: #CFC3AE"></span></a><a class="seg" data-go="R4" role="link" tabindex="0" aria-label="Rasgo IV" aria-current="page" style="display: grid; place-items: center; height: 40px; padding: 0 3px; text-decoration: none"><span class="seg-bar" style="display: block; width: 36px; height: 5px; border-radius: 3px; background-color: #8C2420"></span></a><a class="seg" data-go="R5" role="link" tabindex="0" aria-label="Rasgo V" style="display: grid; place-items: center; height: 40px; padding: 0 3px; text-decoration: none"><span class="seg-bar" style="display: block; width: 22px; height: 5px; border-radius: 3px; background-color: #CFC3AE"></span></a><a class="seg" data-go="R6" role="link" tabindex="0" aria-label="Rasgo VI" style="display: grid; place-items: center; height: 40px; padding: 0 3px; text-decoration: none"><span class="seg-bar" style="display: block; width: 22px; height: 5px; border-radius: 3px; background-color: #CFC3AE"></span></a><a class="seg" data-go="R7" role="link" tabindex="0" aria-label="Rasgo VII" style="display: grid; place-items: center; height: 40px; padding: 0 3px; text-decoration: none"><span class="seg-bar" style="display: block; width: 22px; height: 5px; border-radius: 3px; background-color: #CFC3AE"></span></a><a class="seg" data-go="R8" role="link" tabindex="0" aria-label="Rasgo VIII" style="display: grid; place-items: center; height: 40px; padding: 0 3px; text-decoration: none"><span class="seg-bar" style="display: block; width: 22px; height: 5px; border-radius: 3px; background-color: #CFC3AE"></span></a><a class="seg" data-go="R9" role="link" tabindex="0" aria-label="Rasgo IX" style="display: grid; place-items: center; height: 40px; padding: 0 3px; text-decoration: none"><span class="seg-bar" style="display: block; width: 22px; height: 5px; border-radius: 3px; background-color: #CFC3AE"></span></a></div><span style="font-size: 13px; font-weight: 600; letter-spacing: 0.22em; color: #5A544B">04 / 09</span></div><a class="bt bt-solid" data-go="R5" role="link" tabindex="0" style="justify-self: end; display: inline-flex; align-items: center; gap: 16px; min-height: 58px; padding: 0 8px 0 26px; border-radius: 999px; background-color: #8C2420; color: #F4EFE6; text-decoration: none; box-shadow: 0 8px 22px -12px rgba(80, 18, 14, 0.75); max-width: 100%; box-sizing: border-box"><span style="display: flex; flex-direction: column; gap: 3px; text-align: right; min-width: 0"><span style="font-size: 11px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: #F0D9C8">Siguiente</span><span style="font-size: 17px; font-weight: 600; line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">La clase media y el pasado</span></span><span class="bt-ic" style="flex: none; display: grid; place-items: center; width: 42px; height: 42px; border-radius: 999px; background-color: #F4EFE6; color: #8C2420"><svg class="bt-arr" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="M13 6l6 6-6 6"></path></svg></span></a></nav>
+  </div>
+</div>
+<img class="dk-tex" src="img/papel.jpg" alt="" aria-hidden="true">
+<svg aria-hidden="true" width="1600" height="900" viewBox="0 0 1600 900" style="position: absolute; inset: 0; pointer-events: none"><polygon points="0,0 95.5,0.0 0.0,96.3" fill="#3A2A18" fill-opacity="0.05"></polygon><line x1="95.5" y1="0.0" x2="0.0" y2="96.3" stroke="#3A2A18" stroke-opacity="0.22" stroke-width="1"></line><line x1="96.9" y1="1.4" x2="1.4" y2="97.7" stroke="#FFFFFF" stroke-opacity="0.5" stroke-width="1"></line><polygon points="1600,0 1477.7,0.0 1600.0,81.7" fill="#3A2A18" fill-opacity="0.05"></polygon><line x1="1477.7" y1="0.0" x2="1600.0" y2="81.7" stroke="#3A2A18" stroke-opacity="0.22" stroke-width="1"></line><line x1="1476.3" y1="1.4" x2="1598.6" y2="83.1" stroke="#FFFFFF" stroke-opacity="0.5" stroke-width="1"></line><polygon points="1600,900 1491.0,900.0 1600.0,756.2" fill="#3A2A18" fill-opacity="0.05"></polygon><line x1="1491.0" y1="900.0" x2="1600.0" y2="756.2" stroke="#3A2A18" stroke-opacity="0.22" stroke-width="1"></line><line x1="1489.6" y1="898.6" x2="1598.6" y2="754.8" stroke="#FFFFFF" stroke-opacity="0.5" stroke-width="1"></line><polygon points="0,900 158.9,900.0 0.0,751.7" fill="#3A2A18" fill-opacity="0.05"></polygon><line x1="158.9" y1="900.0" x2="0.0" y2="751.7" stroke="#3A2A18" stroke-opacity="0.22" stroke-width="1"></line><line x1="160.3" y1="898.6" x2="1.4" y2="750.3" stroke="#FFFFFF" stroke-opacity="0.5" stroke-width="1"></line></svg>
+</div>
+<div class="dk-slide" data-i="5" data-name="R5">
+<div style="width: 1600px; height: 900px; box-sizing: border-box; background: #F4EFE6; color: #0D0C0F; font-family: Inter, system-ui, sans-serif; font-weight: 500; display: grid; grid-template-columns: 480px minmax(0, 1fr); overflow: hidden">
+  <figure style="position: relative; margin: 0; height: 900px; overflow: hidden; background: #E9E2D5">
+    <img src="img/rasgo-5.jpg" alt="Ilustración: un joven científico junto a un cuerpo cubierto por una sábana, entre libros de alquimia y aparatos eléctricos, en un desván con relámpagos" style="width: 100%; height: 100%; object-fit: cover; display: block">
+  </figure>
+  <div style="box-sizing: border-box; padding: 56px 88px 44px 80px; display: flex; flex-direction: column; min-width: 0">
+    <div style="display: flex; justify-content: space-between; align-items: center; gap: 24px"><span style="font-size: 14px; font-weight: 700; letter-spacing: 0.22em; text-transform: uppercase; color: #8C2420">Rasgo V de IX</span><a class="pill" data-go="Main" role="link" tabindex="0" style="display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 18px 0 14px; border: 1px solid #C6B9A3; border-radius: 999px; color: #3A3630; text-decoration: none; font-size: 14px; font-weight: 600; letter-spacing: 0.04em"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="1"></rect><rect x="13.5" y="4" width="6.5" height="6.5" rx="1"></rect><rect x="4" y="13.5" width="6.5" height="6.5" rx="1"></rect><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1"></rect></svg><span>Índice</span></a></div>
+    <h2 style="margin: 22px 0 0; font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 700; font-size: 52px; line-height: 1.04; letter-spacing: -0.01em"><span style="color: #8C2420; font-style: italic; margin-right: 18px">V</span>El conflicto de la clase media con el pasado</h2>
+    <p style="margin: 14px 0 0; font-size: 21px; line-height: 1.6; color: #1F1C18">Sus protagonistas quedan atrapados entre un pasado «controlado por aristócratas o sacerdotes» y las fuerzas que lo rechazan sin dejar de desearlo. Hogle lo condensa en la «culpa del revolucionario» señalada por Fiedler y en un «hijo» que desea matar al «padre» y, a la vez, aspira a serlo.</p>
+    <section style="margin-top: 22px; padding-top: 20px; border-top: 1px solid #C6B9A3">
+      <div style="display: flex; align-items: baseline; gap: 18px; flex-wrap: wrap">
+        <span style="font-size: 13.5px; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: #8C2420">Ejemplo literario</span>
+        <span style="font-family: 'Cormorant Garamond', Georgia, serif; font-size: 32px; font-weight: 700">Mary Shelley, <i>Frankenstein; or, The Modern Prometheus</i> (1818)</span>
+      </div>
+      <div style="margin-top: 14px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr); column-gap: 44px">
+        <div style="display: flex; flex-direction: column; gap: 16px">
+          <div style="display: flex; flex-direction: column; gap: 4px">
+            <p style="margin: 0; font-size: 12.5px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: #4A453E">El pasado deseado</p>
+            <blockquote style="margin: 0; font-family: 'Cormorant Garamond', Georgia, serif; font-style: italic; font-weight: 600; font-size: 25.5px; line-height: 1.28">“It was very different, when the masters of the science sought immortality and power; such views, although futile, were grand…”</blockquote>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 4px">
+            <p style="margin: 0; font-size: 12.5px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: #4A453E">Ser el padre</p>
+            <blockquote style="margin: 0; font-family: 'Cormorant Garamond', Georgia, serif; font-style: italic; font-weight: 600; font-size: 25.5px; line-height: 1.28">“No father could claim the gratitude of his child so completely as I should deserve their’s.”</blockquote>
+          </div>
+          <p style="margin: 0; font-size: 15px; line-height: 1.5; color: #4A453E">Ed. de 1818, vol. I, caps. II y III (caps. 3 y 4 en la ed. de 1831). En español: <i>Frankenstein o el moderno Prometeo</i>.</p>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 8px">
+          <p style="margin: 0; font-size: 12.5px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: #4A453E">Traducción propia</p>
+          <p style="margin: 0; font-size: 17.5px; line-height: 1.55; color: #1F1C18">«Era muy distinto cuando los maestros de la ciencia buscaban la inmortalidad y el poder; tales miras, aunque vanas, eran grandiosas…» / «Ningún padre podría reclamar la gratitud de su hijo tan plenamente como yo merecería la de ellos.»</p>
+          <p style="margin: 14px 0 0; font-size: 12.5px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: #4A453E">Por qué lo ilustra</p>
+          <p style="margin: 0; font-size: 17.5px; line-height: 1.55; color: #1F1C18">Victor desdeña la ciencia moderna, añora a los alquimistas que su padre llama «sad trash» y quiere ser el padre de una nueva especie. Su criatura, el hijo rechazado, termina por destruirlo: «You are my creator, but I am your master;—obey!» (vol. III, cap. III).</p>
+        </div>
+      </div>
+    </section>
+    <nav aria-label="Navegación entre diapositivas" style="margin-top: auto; padding-top: 14px; display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; column-gap: 24px"><a class="bt bt-ghost" data-go="R4" role="link" tabindex="0" style="justify-self: start; display: inline-flex; align-items: center; gap: 14px; min-height: 58px; padding: 0 24px 0 8px; border: 1px solid #C6B9A3; border-radius: 999px; background-color: rgba(255, 255, 255, 0.4); color: #1F1C18; text-decoration: none; max-width: 100%; box-sizing: border-box"><span class="bt-ic" style="flex: none; display: grid; place-items: center; width: 42px; height: 42px; border-radius: 999px; background-color: #E6DDCD; color: #8C2420"><svg class="bt-arr" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"></path><path d="M11 6l-6 6 6 6"></path></svg></span><span style="display: flex; flex-direction: column; gap: 3px; min-width: 0"><span style="font-size: 11px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: #6B645A">Anterior</span><span style="font-size: 17px; font-weight: 600; line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">Un doble inconsciente</span></span></a><div style="display: flex; flex-direction: column; align-items: center; gap: 0"><div style="display: flex; align-items: center"><a class="seg" data-go="R1" role="link" tabindex="0" aria-label="Rasgo I" style="display: grid; place-items: center; height: 40px; padding: 0 3px; text-decoration: none"><span class="seg-bar" style="display: block; width: 22px; height: 5px; border-radius: 3px; background-color: #CFC3AE"></span></a><a class="seg" data-go="R2" role="link" tabindex="0" aria-label="Rasgo II" style="display: grid; place-items: center; height: 40px; padding: 0 3px; text-decoration: none"><span class="seg-bar" style="display: block; width: 22px; height: 5px; border-radius: 3px; background-color: #CFC3AE"></span></a><a class="seg" data-go="R3" role="link" tabindex="0" aria-label="Rasgo III" style="display: grid; place-items: center; height: 40px; padding: 0 3px; text-decoration: none"><span class="seg-bar" style="display: block; width: 22px; height: 5px; border-radius: 3px; background-color: #CFC3AE"></span></a><a class="seg" data-go="R4" role="link" tabindex="0" aria-label="Rasgo IV" style="display: grid; place-items: center; height: 40px; padding: 0 3px; text-decoration: none"><span class="seg-bar" style="display: block; width: 22px; height: 5px; border-radius: 3px; background-color: #CFC3AE"></span></a><a class="seg" data-go="R5" role="link" tabindex="0" aria-label="Rasgo V" aria-current="page" style="display: grid; place-items: center; height: 40px; padding: 0 3px; text-decoration: none"><span class="seg-bar" style="display: block; width: 36px; height: 5px; border-radius: 3px; background-color: #8C2420"></span></a><a class="seg" data-go="R6" role="link" tabindex="0" aria-label="Rasgo VI" style="display: grid; place-items: center; height: 40px; padding: 0 3px; text-decoration: none"><span class="seg-bar" style="display: block; width: 22px; height: 5px; border-radius: 3px; background-color: #CFC3AE"></span></a><a class="seg" data-go="R7" role="link" tabindex="0" aria-label="Rasgo VII" style="display: grid; place-items: center; height: 40px; padding: 0 3px; text-decoration: none"><span class="seg-bar" style="display: block; width: 22px; height: 5px; border-radius: 3px; background-color: #CFC3AE"></span></a><a class="seg" data-go="R8" role="link" tabindex="0" aria-label="Rasgo VIII" style="display: grid; place-items: center; height: 40px; padding: 0 3px; text-decoration: none"><span class="seg-bar" style="display: block; width: 22px; height: 5px; border-radius: 3px; background-color: #CFC3AE"></span></a><a class="seg" data-go="R9" role="link" tabindex="0" aria-label="Rasgo IX" style="display: grid; place-items: center; height: 40px; padding: 0 3px; text-decoration: none"><span class="seg-bar" style="display: block; width: 22px; height: 5px; border-radius: 3px; background-color: #CFC3AE"></span></a></div><span style="font-size: 13px; font-weight: 600; letter-spacing: 0.22em; color: #5A544B">05 / 09</span></div><a class="bt bt-solid" data-go="R6" role="link" tabindex="0" style="justify-self: end; display: inline-flex; align-items: center; gap: 16px; min-height: 58px; padding: 0 8px 0 26px; border-radius: 999px; background-color: #8C2420; color: #F4EFE6; text-decoration: none; box-shadow: 0 8px 22px -12px rgba(80, 18, 14, 0.75); max-width: 100%; box-sizing: border-box"><span style="display: flex; flex-direction: column; gap: 3px; text-align: right; min-width: 0"><span style="font-size: 11px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: #F0D9C8">Siguiente</span><span style="font-size: 17px; font-weight: 600; line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">La abyección</span></span><span class="bt-ic" style="flex: none; display: grid; place-items: center; width: 42px; height: 42px; border-radius: 999px; background-color: #F4EFE6; color: #8C2420"><svg class="bt-arr" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="M13 6l6 6-6 6"></path></svg></span></a></nav>
+  </div>
+</div>
+<img class="dk-tex" src="img/papel.jpg" alt="" aria-hidden="true">
+<svg aria-hidden="true" width="1600" height="900" viewBox="0 0 1600 900" style="position: absolute; inset: 0; pointer-events: none"><polygon points="0,0 91.8,0.0 0.0,128.1" fill="#3A2A18" fill-opacity="0.05"></polygon><line x1="91.8" y1="0.0" x2="0.0" y2="128.1" stroke="#3A2A18" stroke-opacity="0.22" stroke-width="1"></line><line x1="93.2" y1="1.4" x2="1.4" y2="129.5" stroke="#FFFFFF" stroke-opacity="0.5" stroke-width="1"></line><polygon points="1600,0 1492.7,0.0 1600.0,109.4" fill="#3A2A18" fill-opacity="0.05"></polygon><line x1="1492.7" y1="0.0" x2="1600.0" y2="109.4" stroke="#3A2A18" stroke-opacity="0.22" stroke-width="1"></line><line x1="1491.3" y1="1.4" x2="1598.6" y2="110.8" stroke="#FFFFFF" stroke-opacity="0.5" stroke-width="1"></line><polygon points="1600,900 1434.6,900.0 1600.0,760.7" fill="#3A2A18" fill-opacity="0.05"></polygon><line x1="1434.6" y1="900.0" x2="1600.0" y2="760.7" stroke="#3A2A18" stroke-opacity="0.22" stroke-width="1"></line><line x1="1433.2" y1="898.6" x2="1598.6" y2="759.3" stroke="#FFFFFF" stroke-opacity="0.5" stroke-width="1"></line><polygon points="0,900 169.5,900.0 0.0,795.2" fill="#3A2A18" fill-opacity="0.05"></polygon><line x1="169.5" y1="900.0" x2="0.0" y2="795.2" stroke="#3A2A18" stroke-opacity="0.22" stroke-width="1"></line><line x1="170.9" y1="898.6" x2="1.4" y2="793.8" stroke="#FFFFFF" stroke-opacity="0.5" stroke-width="1"></line></svg>
+</div>
+<div class="dk-slide" data-i="6" data-name="R6">
+<div style="width: 1600px; height: 900px; box-sizing: border-box; background: #F4EFE6; color: #0D0C0F; font-family: Inter, system-ui, sans-serif; font-weight: 500; display: grid; grid-template-columns: 480px minmax(0, 1fr); overflow: hidden">
+  <figure style="position: relative; margin: 0; height: 900px; overflow: hidden; background: #E9E2D5">
+    <img src="img/rasgo-6.jpg" alt="Ilustración: una mujer con camisón blanco arrodillada en un dormitorio a la luz de la luna, el rostro cubierto por el cabello" style="width: 100%; height: 100%; object-fit: cover; display: block">
+  </figure>
+  <div style="box-sizing: border-box; padding: 56px 88px 44px 80px; display: flex; flex-direction: column; min-width: 0">
+    <div style="display: flex; justify-content: space-between; align-items: center; gap: 24px"><span style="font-size: 14px; font-weight: 700; letter-spacing: 0.22em; text-transform: uppercase; color: #8C2420">Rasgo VI de IX</span><a class="pill" data-go="Main" role="link" tabindex="0" style="display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 18px 0 14px; border: 1px solid #C6B9A3; border-radius: 999px; color: #3A3630; text-decoration: none; font-size: 14px; font-weight: 600; letter-spacing: 0.04em"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="1"></rect><rect x="13.5" y="4" width="6.5" height="6.5" rx="1"></rect><rect x="4" y="13.5" width="6.5" height="6.5" rx="1"></rect><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1"></rect></svg><span>Índice</span></a></div>
+    <h2 style="margin: 22px 0 0; font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 700; font-size: 60px; line-height: 1.04; letter-spacing: -0.01em"><span style="color: #8C2420; font-style: italic; margin-right: 18px">VI</span>La abyección y lo femenino-materno</h2>
+    <p style="margin: 14px 0 0; font-size: 21px; line-height: 1.6; color: #1F1C18">Siguiendo a Kristeva, lo gótico arroja sobre monstruos lo «intermedio... ambiguo... compuesto» del yo. En el fondo está la memoria de haber estado «tanto dentro como fuera de la madre». Por eso lo femenino reprimido aparece como «tanto el Otro último como el fundamento básicamente infundado del yo».</p>
+    <section style="margin-top: 22px; padding-top: 20px; border-top: 1px solid #C6B9A3">
+      <div style="display: flex; align-items: baseline; gap: 18px; flex-wrap: wrap">
+        <span style="font-size: 13.5px; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: #8C2420">Ejemplo literario</span>
+        <span style="font-family: 'Cormorant Garamond', Georgia, serif; font-size: 32px; font-weight: 700">Bram Stoker, <i>Dracula</i> (1897)</span>
+      </div>
+      <div style="margin-top: 14px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr); column-gap: 44px">
+        <div style="display: flex; flex-direction: column; gap: 16px">
+          <blockquote style="margin: 0; font-family: 'Cormorant Garamond', Georgia, serif; font-style: italic; font-weight: 600; font-size: 25.5px; line-height: 1.28">“…his right hand gripped her by the back of the neck, forcing her face down on his bosom. Her white nightdress was smeared with blood, and a thin stream trickled down the man’s bare breast…”</blockquote>
+          <blockquote style="margin: 0; font-family: 'Cormorant Garamond', Georgia, serif; font-style: italic; font-weight: 600; font-size: 25.5px; line-height: 1.28">“Unclean! Unclean! Even the Almighty shuns my polluted flesh!”</blockquote>
+          <p style="margin: 0; font-size: 15px; line-height: 1.5; color: #4A453E">Cap. XXI (diario del Dr. Seward) y cap. XXII (diario de Jonathan Harker). En español: <i>Drácula</i>.</p>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 8px">
+          <p style="margin: 0; font-size: 12.5px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: #4A453E">Traducción propia</p>
+          <p style="margin: 0; font-size: 17.5px; line-height: 1.55; color: #1F1C18">«…con la mano derecha la sujetaba por la nuca y le hundía el rostro en su pecho. El camisón blanco estaba manchado de sangre, y un hilo fino corría por el pecho desnudo del hombre…» / «¡Impura! ¡Impura! ¡Hasta el Todopoderoso rehúye mi carne contaminada!»</p>
+          <p style="margin: 14px 0 0; font-size: 12.5px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: #4A453E">Por qué lo ilustra</p>
+          <p style="margin: 0; font-size: 17.5px; line-height: 1.55; color: #1F1C18">El conde amamanta con sangre: confunde padre y madre, alimento y herida, el dentro y el fuera del cuerpo. Mina, marcada en la frente por la hostia, se vive a sí misma como abyecta. Hogle alude a esta escena: Drácula «puede expulsar sangre de sus pechos».</p>
+        </div>
+      </div>
+    </section>
+    <nav aria-label="Navegación entre diapositivas" style="margin-top: auto; padding-top: 14px; display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; column-gap: 24px"><a class="bt bt-ghost" data-go="R5" role="link" tabindex="0" style="justify-self: start; display: inline-flex; align-items: center; gap: 14px; min-height: 58px; padding: 0 24px 0 8px; border: 1px solid #C6B9A3; border-radius: 999px; background-color: rgba(255, 255, 255, 0.4); color: #1F1C18; text-decoration: none; max-width: 100%; box-sizing: border-box"><span class="bt-ic" style="flex: none; display: grid; place-items: center; width: 42px; height: 42px; border-radius: 999px; background-color: #E6DDCD; color: #8C2420"><svg class="bt-arr" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"></path><path d="M11 6l-6 6 6 6"></path></svg></span><span style="display: flex; flex-direction: column; gap: 3px; min-width: 0"><span style="font-size: 11px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: #6B645A">Anterior</span><span style="font-size: 17px; font-weight: 600; line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">La clase media y el pasado</span></span></a><div style="display: flex; flex-direction: column; align-items: center; gap: 0"><div style="display: flex; align-items: center"><a class="seg" data-go="R1" role="link" tabindex="0" aria-label="Rasgo I" style="display: grid; place-items: center; height: 40px; padding: 0 3px; text-decoration: none"><span class="seg-bar" style="display: block; width: 22px; height: 5px; border-radius: 3px; background-color: #CFC3AE"></span></a><a class="seg" data-go="R2" role="link" tabindex="0" aria-label="Rasgo II" style="display: grid; place-items: center; height: 40px; padding: 0 3px; text-decoration: none"><span class="seg-bar" style="display: block; width: 22px; height: 5px; border-radius: 3px; background-color: #CFC3AE"></span></a><a class="seg" data-go="R3" role="link" tabindex="0" aria-label="Rasgo III" style="display: grid; place-items: center; height: 40px; padding: 0 3px; text-decoration: none"><span class="seg-bar" style="display: block; width: 22px; height: 5px; border-radius: 3px; background-color: #CFC3AE"></span></a><a class="seg" data-go="R4" role="link" tabindex="0" aria-label="Rasgo IV" style="display: grid; place-items: center; height: 40px; padding: 0 3px; text-decoration: none"><span class="seg-bar" style="display: block; width: 22px; height: 5px; border-radius: 3px; background-color: #CFC3AE"></span></a><a class="seg" data-go="R5" role="link" tabindex="0" aria-label="Rasgo V" style="display: grid; place-items: center; height: 40px; padding: 0 3px; text-decoration: none"><span class="seg-bar" style="display: block; width: 22px; height: 5px; border-radius: 3px; background-color: #CFC3AE"></span></a><a class="seg" data-go="R6" role="link" tabindex="0" aria-label="Rasgo VI" aria-current="page" style="display: grid; place-items: center; height: 40px; padding: 0 3px; text-decoration: none"><span class="seg-bar" style="display: block; width: 36px; height: 5px; border-radius: 3px; background-color: #8C2420"></span></a><a class="seg" data-go="R7" role="link" tabindex="0" aria-label="Rasgo VII" style="display: grid; place-items: center; height: 40px; padding: 0 3px; text-decoration: none"><span class="seg-bar" style="display: block; width: 22px; height: 5px; border-radius: 3px; background-color: #CFC3AE"></span></a><a class="seg" data-go="R8" role="link" tabindex="0" aria-label="Rasgo VIII" style="display: grid; place-items: center; height: 40px; padding: 0 3px; text-decoration: none"><span class="seg-bar" style="display: block; width: 22px; height: 5px; border-radius: 3px; background-color: #CFC3AE"></span></a><a class="seg" data-go="R9" role="link" tabindex="0" aria-label="Rasgo IX" style="display: grid; place-items: center; height: 40px; padding: 0 3px; text-decoration: none"><span class="seg-bar" style="display: block; width: 22px; height: 5px; border-radius: 3px; background-color: #CFC3AE"></span></a></div><span style="font-size: 13px; font-weight: 600; letter-spacing: 0.22em; color: #5A544B">06 / 09</span></div><a class="bt bt-solid" data-go="R7" role="link" tabindex="0" style="justify-self: end; display: inline-flex; align-items: center; gap: 16px; min-height: 58px; padding: 0 8px 0 26px; border-radius: 999px; background-color: #8C2420; color: #F4EFE6; text-decoration: none; box-shadow: 0 8px 22px -12px rgba(80, 18, 14, 0.75); max-width: 100%; box-sizing: border-box"><span style="display: flex; flex-direction: column; gap: 3px; text-align: right; min-width: 0"><span style="font-size: 11px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: #F0D9C8">Siguiente</span><span style="font-size: 17px; font-weight: 600; line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">Hibridez</span></span><span class="bt-ic" style="flex: none; display: grid; place-items: center; width: 42px; height: 42px; border-radius: 999px; background-color: #F4EFE6; color: #8C2420"><svg class="bt-arr" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="M13 6l6 6-6 6"></path></svg></span></a></nav>
+  </div>
+</div>
+<img class="dk-tex" src="img/papel.jpg" alt="" aria-hidden="true">
+<svg aria-hidden="true" width="1600" height="900" viewBox="0 0 1600 900" style="position: absolute; inset: 0; pointer-events: none"><polygon points="0,0 85.3,0.0 0.0,98.4" fill="#3A2A18" fill-opacity="0.05"></polygon><line x1="85.3" y1="0.0" x2="0.0" y2="98.4" stroke="#3A2A18" stroke-opacity="0.22" stroke-width="1"></line><line x1="86.7" y1="1.4" x2="1.4" y2="99.8" stroke="#FFFFFF" stroke-opacity="0.5" stroke-width="1"></line><polygon points="1600,0 1435.4,0.0 1600.0,111.7" fill="#3A2A18" fill-opacity="0.05"></polygon><line x1="1435.4" y1="0.0" x2="1600.0" y2="111.7" stroke="#3A2A18" stroke-opacity="0.22" stroke-width="1"></line><line x1="1434.0" y1="1.4" x2="1598.6" y2="113.1" stroke="#FFFFFF" stroke-opacity="0.5" stroke-width="1"></line><polygon points="1600,900 1447.1,900.0 1600.0,789.1" fill="#3A2A18" fill-opacity="0.05"></polygon><line x1="1447.1" y1="900.0" x2="1600.0" y2="789.1" stroke="#3A2A18" stroke-opacity="0.22" stroke-width="1"></line><line x1="1445.7" y1="898.6" x2="1598.6" y2="787.7" stroke="#FFFFFF" stroke-opacity="0.5" stroke-width="1"></line><polygon points="0,900 95.2,900.0 0.0,824.2" fill="#3A2A18" fill-opacity="0.05"></polygon><line x1="95.2" y1="900.0" x2="0.0" y2="824.2" stroke="#3A2A18" stroke-opacity="0.22" stroke-width="1"></line><line x1="96.6" y1="898.6" x2="1.4" y2="822.8" stroke="#FFFFFF" stroke-opacity="0.5" stroke-width="1"></line></svg>
+</div>
+<div class="dk-slide" data-i="7" data-name="R7">
+<div style="width: 1600px; height: 900px; box-sizing: border-box; background: #F4EFE6; color: #0D0C0F; font-family: Inter, system-ui, sans-serif; font-weight: 500; display: grid; grid-template-columns: 480px minmax(0, 1fr); overflow: hidden">
+  <figure style="position: relative; margin: 0; height: 900px; overflow: hidden; background: #E9E2D5">
+    <img src="img/rasgo-7.jpg" alt="Ilustración: un yelmo gigantesco con penacho negro en el patio de un castillo, mientras los criados huyen" style="width: 100%; height: 100%; object-fit: cover; display: block">
+  </figure>
+  <div style="box-sizing: border-box; padding: 56px 88px 44px 80px; display: flex; flex-direction: column; min-width: 0">
+    <div style="display: flex; justify-content: space-between; align-items: center; gap: 24px"><span style="font-size: 14px; font-weight: 700; letter-spacing: 0.22em; text-transform: uppercase; color: #8C2420">Rasgo VII de IX</span><a class="pill" data-go="Main" role="link" tabindex="0" style="display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 18px 0 14px; border: 1px solid #C6B9A3; border-radius: 999px; color: #3A3630; text-decoration: none; font-size: 14px; font-weight: 600; letter-spacing: 0.04em"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="1"></rect><rect x="13.5" y="4" width="6.5" height="6.5" rx="1"></rect><rect x="4" y="13.5" width="6.5" height="6.5" rx="1"></rect><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1"></rect></svg><span>Índice</span></a></div>
+    <h2 style="margin: 22px 0 0; font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 700; font-size: 60px; line-height: 1.04; letter-spacing: -0.01em"><span style="color: #8C2420; font-style: italic; margin-right: 18px">VII</span>Hibridez de géneros y de registros</h2>
+    <p style="margin: 14px 0 0; font-size: 21px; line-height: 1.6; color: #1F1C18">El gótico nace de la «mezcla de los dos tipos de romance, el antiguo y el moderno» que propuso Walpole, y de un cruce entre «alta cultura» y «baja cultura». Ya Coleridge condenaba su estilo por mezclar lo trivial con lo solemne y por su «nivelación» de los acontecimientos.</p>
+    <section style="margin-top: 22px; padding-top: 20px; border-top: 1px solid #C6B9A3">
+      <div style="display: flex; align-items: baseline; gap: 18px; flex-wrap: wrap">
+        <span style="font-size: 13.5px; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: #8C2420">Ejemplo literario</span>
+        <span style="font-family: 'Cormorant Garamond', Georgia, serif; font-size: 32px; font-weight: 700">Horace Walpole, <i>The Castle of Otranto</i> (1764; 2.ª ed., 1765)</span>
+      </div>
+      <div style="margin-top: 14px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr); column-gap: 44px">
+        <div style="display: flex; flex-direction: column; gap: 16px">
+          <blockquote style="margin: 0; font-family: 'Cormorant Garamond', Georgia, serif; font-style: italic; font-weight: 600; font-size: 30.5px; line-height: 1.28">“It was an attempt to blend the two kinds of Romance, the ancient and the modern.”</blockquote>
+          <blockquote style="margin: 0; font-family: 'Cormorant Garamond', Georgia, serif; font-style: italic; font-weight: 600; font-size: 30.5px; line-height: 1.28">“The great master of nature, Shakespeare, was the model I copied.”</blockquote>
+          <p style="margin: 0; font-size: 15px; line-height: 1.5; color: #4A453E">Prefacio a la segunda edición (1765). En español: <i>El castillo de Otranto</i>.</p>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 8px">
+          <p style="margin: 0; font-size: 12.5px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: #4A453E">Traducción propia</p>
+          <p style="margin: 0; font-size: 18.5px; line-height: 1.55; color: #1F1C18">«Fue un intento de fundir los dos tipos de romance, el antiguo y el moderno.» / «El gran maestro de la naturaleza, Shakespeare, fue el modelo que copié.»</p>
+          <p style="margin: 14px 0 0; font-size: 12.5px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: #4A453E">Por qué lo ilustra</p>
+          <p style="margin: 0; font-size: 18.5px; line-height: 1.55; color: #1F1C18">En el cap. I, un yelmo «cien veces más grande que cualquier casco hecho para un ser humano» aplasta al heredero el día de su boda: romance antiguo. En el mismo capítulo, los criados Diego y Jaquez balbucean de miedo como bufones. Walpole defiende esa mezcla con los sepultureros de <i>Hamlet</i> y las tonterías de Polonio.</p>
+        </div>
+      </div>
+    </section>
+    <nav aria-label="Navegación entre diapositivas" style="margin-top: auto; padding-top: 14px; display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; column-gap: 24px"><a class="bt bt-ghost" data-go="R6" role="link" tabindex="0" style="justify-self: start; display: inline-flex; align-items: center; gap: 14px; min-height: 58px; padding: 0 24px 0 8px; border: 1px solid #C6B9A3; border-radius: 999px; background-color: rgba(255, 255, 255, 0.4); color: #1F1C18; text-decoration: none; max-width: 100%; box-sizing: border-box"><span class="bt-ic" style="flex: none; display: grid; place-items: center; width: 42px; height: 42px; border-radius: 999px; background-color: #E6DDCD; color: #8C2420"><svg class="bt-arr" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"></path><path d="M11 6l-6 6 6 6"></path></svg></span><span style="display: flex; flex-direction: column; gap: 3px; min-width: 0"><span style="font-size: 11px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: #6B645A">Anterior</span><span style="font-size: 17px; font-weight: 600; line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">La abyección</span></span></a><div style="display: flex; flex-direction: column; align-items: center; gap: 0"><div style="display: flex; align-items: center"><a class="seg" data-go="R1" role="link" tabindex="0" aria-label="Rasgo I" style="display: grid; place-items: center; height: 40px; padding: 0 3px; text-decoration: none"><span class="seg-bar" style="display: block; width: 22px; height: 5px; border-radius: 3px; background-color: #CFC3AE"></span></a><a class="seg" data-go="R2" role="link" tabindex="0" aria-label="Rasgo II" style="display: grid; place-items: center; height: 40px; padding: 0 3px; text-decoration: none"><span class="seg-bar" style="display: block; width: 22px; height: 5px; border-radius: 3px; background-color: #CFC3AE"></span></a><a class="seg" data-go="R3" role="link" tabindex="0" aria-label="Rasgo III" style="display: grid; place-items: center; height: 40px; padding: 0 3px; text-decoration: none"><span class="seg-bar" style="display: block; width: 22px; height: 5px; border-radius: 3px; background-color: #CFC3AE"></span></a><a class="seg" data-go="R4" role="link" tabindex="0" aria-label="Rasgo IV" style="display: grid; place-items: center; height: 40px; padding: 0 3px; text-decoration: none"><span class="seg-bar" style="display: block; width: 22px; height: 5px; border-radius: 3px; background-color: #CFC3AE"></span></a><a class="seg" data-go="R5" role="link" tabindex="0" aria-label="Rasgo V" style="display: grid; place-items: center; height: 40px; padding: 0 3px; text-decoration: none"><span class="seg-bar" style="display: block; width: 22px; height: 5px; border-radius: 3px; background-color: #CFC3AE"></span></a><a class="seg" data-go="R6" role="link" tabindex="0" aria-label="Rasgo VI" style="display: grid; place-items: center; height: 40px; padding: 0 3px; text-decoration: none"><span class="seg-bar" style="display: block; width: 22px; height: 5px; border-radius: 3px; background-color: #CFC3AE"></span></a><a class="seg" data-go="R7" role="link" tabindex="0" aria-label="Rasgo VII" aria-current="page" style="display: grid; place-items: center; height: 40px; padding: 0 3px; text-decoration: none"><span class="seg-bar" style="display: block; width: 36px; height: 5px; border-radius: 3px; background-color: #8C2420"></span></a><a class="seg" data-go="R8" role="link" tabindex="0" aria-label="Rasgo VIII" style="display: grid; place-items: center; height: 40px; padding: 0 3px; text-decoration: none"><span class="seg-bar" style="display: block; width: 22px; height: 5px; border-radius: 3px; background-color: #CFC3AE"></span></a><a class="seg" data-go="R9" role="link" tabindex="0" aria-label="Rasgo IX" style="display: grid; place-items: center; height: 40px; padding: 0 3px; text-decoration: none"><span class="seg-bar" style="display: block; width: 22px; height: 5px; border-radius: 3px; background-color: #CFC3AE"></span></a></div><span style="font-size: 13px; font-weight: 600; letter-spacing: 0.22em; color: #5A544B">07 / 09</span></div><a class="bt bt-solid" data-go="R8" role="link" tabindex="0" style="justify-self: end; display: inline-flex; align-items: center; gap: 16px; min-height: 58px; padding: 0 8px 0 26px; border-radius: 999px; background-color: #8C2420; color: #F4EFE6; text-decoration: none; box-shadow: 0 8px 22px -12px rgba(80, 18, 14, 0.75); max-width: 100%; box-sizing: border-box"><span style="display: flex; flex-direction: column; gap: 3px; text-align: right; min-width: 0"><span style="font-size: 11px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: #F0D9C8">Siguiente</span><span style="font-size: 17px; font-weight: 600; line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">El artificio</span></span><span class="bt-ic" style="flex: none; display: grid; place-items: center; width: 42px; height: 42px; border-radius: 999px; background-color: #F4EFE6; color: #8C2420"><svg class="bt-arr" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="M13 6l6 6-6 6"></path></svg></span></a></nav>
+  </div>
+</div>
+<img class="dk-tex" src="img/papel.jpg" alt="" aria-hidden="true">
+<svg aria-hidden="true" width="1600" height="900" viewBox="0 0 1600 900" style="position: absolute; inset: 0; pointer-events: none"><polygon points="0,0 122.5,0.0 0.0,133.7" fill="#3A2A18" fill-opacity="0.05"></polygon><line x1="122.5" y1="0.0" x2="0.0" y2="133.7" stroke="#3A2A18" stroke-opacity="0.22" stroke-width="1"></line><line x1="123.9" y1="1.4" x2="1.4" y2="135.1" stroke="#FFFFFF" stroke-opacity="0.5" stroke-width="1"></line><polygon points="1600,0 1432.0,0.0 1600.0,149.6" fill="#3A2A18" fill-opacity="0.05"></polygon><line x1="1432.0" y1="0.0" x2="1600.0" y2="149.6" stroke="#3A2A18" stroke-opacity="0.22" stroke-width="1"></line><line x1="1430.6" y1="1.4" x2="1598.6" y2="151.0" stroke="#FFFFFF" stroke-opacity="0.5" stroke-width="1"></line><polygon points="1600,900 1484.2,900.0 1600.0,767.0" fill="#3A2A18" fill-opacity="0.05"></polygon><line x1="1484.2" y1="900.0" x2="1600.0" y2="767.0" stroke="#3A2A18" stroke-opacity="0.22" stroke-width="1"></line><line x1="1482.8" y1="898.6" x2="1598.6" y2="765.6" stroke="#FFFFFF" stroke-opacity="0.5" stroke-width="1"></line><polygon points="0,900 82.9,900.0 0.0,817.2" fill="#3A2A18" fill-opacity="0.05"></polygon><line x1="82.9" y1="900.0" x2="0.0" y2="817.2" stroke="#3A2A18" stroke-opacity="0.22" stroke-width="1"></line><line x1="84.3" y1="898.6" x2="1.4" y2="815.8" stroke="#FFFFFF" stroke-opacity="0.5" stroke-width="1"></line></svg>
+</div>
+<div class="dk-slide" data-i="8" data-name="R8">
+<div style="width: 1600px; height: 900px; box-sizing: border-box; background: #F4EFE6; color: #0D0C0F; font-family: Inter, system-ui, sans-serif; font-weight: 500; display: grid; grid-template-columns: 380px minmax(0, 1fr); overflow: hidden">
+  <figure style="position: relative; margin: 0; height: 900px; overflow: hidden; background: #E9E2D5">
+    <img src="img/rasgo-8.jpg" alt="Ilustración: un folio antiguo en letra gótica junto a una ventana que se abre a un abismo de montañas" style="width: 100%; height: 100%; object-fit: cover; display: block">
+  </figure>
+  <div style="box-sizing: border-box; padding: 52px 88px 40px 80px; display: flex; flex-direction: column; min-width: 0">
+    <div style="display: flex; justify-content: space-between; align-items: center; gap: 24px"><span style="font-size: 14px; font-weight: 700; letter-spacing: 0.22em; text-transform: uppercase; color: #8C2420">Rasgo VIII de IX</span><a class="pill" data-go="Main" role="link" tabindex="0" style="display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 18px 0 14px; border: 1px solid #C6B9A3; border-radius: 999px; color: #3A3630; text-decoration: none; font-size: 14px; font-weight: 600; letter-spacing: 0.04em"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="1"></rect><rect x="13.5" y="4" width="6.5" height="6.5" rx="1"></rect><rect x="4" y="13.5" width="6.5" height="6.5" rx="1"></rect><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1"></rect></svg><span>Índice</span></a></div>
+    <h2 style="margin: 20px 0 0; font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 700; font-size: 46px; line-height: 1.04; letter-spacing: -0.01em"><span style="color: #8C2420; font-style: italic; margin-right: 18px">VIII</span>El artificio, el pasado falsificado y el terror sublime</h2>
+    <p style="margin: 12px 0 0; font-size: 19.5px; line-height: 1.6; color: #1F1C18">El gótico usa «signos solo de signos antiguos», es decir, «fantasmas de falsificaciones» vaciados de contenido, sobre los que se proyectan problemas modernos. Su irrealidad hiperbólica descansa en lo sublime de Burke: el terror es placentero porque no lo acompaña «ninguna idea de [peligro] genuino».</p>
+    <section style="margin-top: 18px; padding-top: 16px; border-top: 1px solid #C6B9A3; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 48px">
+      <div style="display: flex; flex-direction: column; gap: 10px">
+        <p style="margin: 0; font-size: 13.5px; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: #8C2420">Pasado falsificado · Horace Walpole</p>
+        <p style="margin: 0; font-family: 'Cormorant Garamond', Georgia, serif; font-size: 26px; font-weight: 700"><i>The Castle of Otranto</i> (1.ª ed., 1764)</p>
+        <blockquote style="margin: 0; font-family: 'Cormorant Garamond', Georgia, serif; font-style: italic; font-weight: 600; font-size: 23.5px; line-height: 1.3">“The following work was found in the library of an ancient Catholic family in the north of England. It was printed at Naples, in the black letter, in the year 1529.”</blockquote>
+        <p style="margin: 0; font-size: 16px; line-height: 1.55; color: #1F1C18">«La obra que sigue fue hallada en la biblioteca de una antigua familia católica del norte de Inglaterra. Se imprimió en Nápoles, en letra gótica, en el año 1529.»</p>
+        <p style="margin: 0; font-size: 14.5px; line-height: 1.5; color: #4A453E">Prefacio a la primera edición. Todo es invención: en la segunda (1765), Walpole pide perdón por haberse presentado «under the borrowed personage of a translator».</p>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 10px">
+        <p style="margin: 0; font-size: 13.5px; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: #8C2420">Terror sublime · Edmund Burke</p>
+        <p style="margin: 0; font-family: 'Cormorant Garamond', Georgia, serif; font-size: 26px; font-weight: 700"><i>A Philosophical Enquiry… of the Sublime and Beautiful</i> (1757)</p>
+        <blockquote style="margin: 0; font-family: 'Cormorant Garamond', Georgia, serif; font-style: italic; font-weight: 600; font-size: 23.5px; line-height: 1.3">“When danger or pain press too nearly, they are incapable of giving any delight, and are simply terrible; but at certain distances, and with certain modifications, they may be, and they are, delightful…”</blockquote>
+        <p style="margin: 0; font-size: 16px; line-height: 1.55; color: #1F1C18">«Cuando el peligro o el dolor apremian demasiado de cerca, no pueden dar ningún deleite y son simplemente terribles; pero a ciertas distancias y con ciertas modificaciones pueden ser, y son, deleitosos…»</p>
+        <p style="margin: 0; font-size: 14.5px; line-height: 1.5; color: #4A453E">Parte I, sección VII, «Of the Sublime».</p>
+      </div>
+      <div style="grid-column: 1 / -1; margin-top: 20px; padding-top: 16px; border-top: 1px solid #C6B9A3; display: grid; grid-template-columns: 150px minmax(0, 1fr); column-gap: 24px; align-items: baseline">
+        <p style="margin: 0; font-size: 12.5px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: #4A453E">Por qué lo ilustra</p>
+        <p style="margin: 0; font-size: 16px; line-height: 1.55; color: #1F1C18">El manuscrito napolitano de 1529 nunca existió: es un signo de signos antiguos. Dentro de la trama también hay una falsificación, pues el linaje de Manfred descansa en «a fictitious will» (cap. V). Esa falsa distancia histórica es la que, según Burke, vuelve deleitoso el terror.</p>
+      </div>
+    </section>
+    <nav aria-label="Navegación entre diapositivas" style="margin-top: auto; padding-top: 14px; display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; column-gap: 24px"><a class="bt bt-ghost" data-go="R7" role="link" tabindex="0" style="justify-self: start; display: inline-flex; align-items: center; gap: 14px; min-height: 58px; padding: 0 24px 0 8px; border: 1px solid #C6B9A3; border-radius: 999px; background-color: rgba(255, 255, 255, 0.4); color: #1F1C18; text-decoration: none; max-width: 100%; box-sizing: border-box"><span class="bt-ic" style="flex: none; display: grid; place-items: center; width: 42px; height: 42px; border-radius: 999px; background-color: #E6DDCD; color: #8C2420"><svg class="bt-arr" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"></path><path d="M11 6l-6 6 6 6"></path></svg></span><span style="display: flex; flex-direction: column; gap: 3px; min-width: 0"><span style="font-size: 11px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: #6B645A">Anterior</span><span style="font-size: 17px; font-weight: 600; line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">Hibridez</span></span></a><div style="display: flex; flex-direction: column; align-items: center; gap: 0"><div style="display: flex; align-items: center"><a class="seg" data-go="R1" role="link" tabindex="0" aria-label="Rasgo I" style="display: grid; place-items: center; height: 40px; padding: 0 3px; text-decoration: none"><span class="seg-bar" style="display: block; width: 22px; height: 5px; border-radius: 3px; background-color: #CFC3AE"></span></a><a class="seg" data-go="R2" role="link" tabindex="0" aria-label="Rasgo II" style="display: grid; place-items: center; height: 40px; padding: 0 3px; text-decoration: none"><span class="seg-bar" style="display: block; width: 22px; height: 5px; border-radius: 3px; background-color: #CFC3AE"></span></a><a class="seg" data-go="R3" role="link" tabindex="0" aria-label="Rasgo III" style="display: grid; place-items: center; height: 40px; padding: 0 3px; text-decoration: none"><span class="seg-bar" style="display: block; width: 22px; height: 5px; border-radius: 3px; background-color: #CFC3AE"></span></a><a class="seg" data-go="R4" role="link" tabindex="0" aria-label="Rasgo IV" style="display: grid; place-items: center; height: 40px; padding: 0 3px; text-decoration: none"><span class="seg-bar" style="display: block; width: 22px; height: 5px; border-radius: 3px; background-color: #CFC3AE"></span></a><a class="seg" data-go="R5" role="link" tabindex="0" aria-label="Rasgo V" style="display: grid; place-items: center; height: 40px; padding: 0 3px; text-decoration: none"><span class="seg-bar" style="display: block; width: 22px; height: 5px; border-radius: 3px; background-color: #CFC3AE"></span></a><a class="seg" data-go="R6" role="link" tabindex="0" aria-label="Rasgo VI" style="display: grid; place-items: center; height: 40px; padding: 0 3px; text-decoration: none"><span class="seg-bar" style="display: block; width: 22px; height: 5px; border-radius: 3px; background-color: #CFC3AE"></span></a><a class="seg" data-go="R7" role="link" tabindex="0" aria-label="Rasgo VII" style="display: grid; place-items: center; height: 40px; padding: 0 3px; text-decoration: none"><span class="seg-bar" style="display: block; width: 22px; height: 5px; border-radius: 3px; background-color: #CFC3AE"></span></a><a class="seg" data-go="R8" role="link" tabindex="0" aria-label="Rasgo VIII" aria-current="page" style="display: grid; place-items: center; height: 40px; padding: 0 3px; text-decoration: none"><span class="seg-bar" style="display: block; width: 36px; height: 5px; border-radius: 3px; background-color: #8C2420"></span></a><a class="seg" data-go="R9" role="link" tabindex="0" aria-label="Rasgo IX" style="display: grid; place-items: center; height: 40px; padding: 0 3px; text-decoration: none"><span class="seg-bar" style="display: block; width: 22px; height: 5px; border-radius: 3px; background-color: #CFC3AE"></span></a></div><span style="font-size: 13px; font-weight: 600; letter-spacing: 0.22em; color: #5A544B">08 / 09</span></div><a class="bt bt-solid" data-go="R9" role="link" tabindex="0" style="justify-self: end; display: inline-flex; align-items: center; gap: 16px; min-height: 58px; padding: 0 8px 0 26px; border-radius: 999px; background-color: #8C2420; color: #F4EFE6; text-decoration: none; box-shadow: 0 8px 22px -12px rgba(80, 18, 14, 0.75); max-width: 100%; box-sizing: border-box"><span style="display: flex; flex-direction: column; gap: 3px; text-align: right; min-width: 0"><span style="font-size: 11px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: #F0D9C8">Siguiente</span><span style="font-size: 17px; font-weight: 600; line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">Ambivalencia ideológica</span></span><span class="bt-ic" style="flex: none; display: grid; place-items: center; width: 42px; height: 42px; border-radius: 999px; background-color: #F4EFE6; color: #8C2420"><svg class="bt-arr" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="M13 6l6 6-6 6"></path></svg></span></a></nav>
+  </div>
+</div>
+<img class="dk-tex" src="img/papel.jpg" alt="" aria-hidden="true">
+<svg aria-hidden="true" width="1600" height="900" viewBox="0 0 1600 900" style="position: absolute; inset: 0; pointer-events: none"><polygon points="0,0 111.2,0.0 0.0,98.7" fill="#3A2A18" fill-opacity="0.05"></polygon><line x1="111.2" y1="0.0" x2="0.0" y2="98.7" stroke="#3A2A18" stroke-opacity="0.22" stroke-width="1"></line><line x1="112.6" y1="1.4" x2="1.4" y2="100.1" stroke="#FFFFFF" stroke-opacity="0.5" stroke-width="1"></line><polygon points="1600,0 1465.2,0.0 1600.0,108.2" fill="#3A2A18" fill-opacity="0.05"></polygon><line x1="1465.2" y1="0.0" x2="1600.0" y2="108.2" stroke="#3A2A18" stroke-opacity="0.22" stroke-width="1"></line><line x1="1463.8" y1="1.4" x2="1598.6" y2="109.6" stroke="#FFFFFF" stroke-opacity="0.5" stroke-width="1"></line><polygon points="1600,900 1453.6,900.0 1600.0,754.2" fill="#3A2A18" fill-opacity="0.05"></polygon><line x1="1453.6" y1="900.0" x2="1600.0" y2="754.2" stroke="#3A2A18" stroke-opacity="0.22" stroke-width="1"></line><line x1="1452.2" y1="898.6" x2="1598.6" y2="752.8" stroke="#FFFFFF" stroke-opacity="0.5" stroke-width="1"></line><polygon points="0,900 162.6,900.0 0.0,776.4" fill="#3A2A18" fill-opacity="0.05"></polygon><line x1="162.6" y1="900.0" x2="0.0" y2="776.4" stroke="#3A2A18" stroke-opacity="0.22" stroke-width="1"></line><line x1="164.0" y1="898.6" x2="1.4" y2="775.0" stroke="#FFFFFF" stroke-opacity="0.5" stroke-width="1"></line></svg>
+</div>
+<div class="dk-slide" data-i="9" data-name="R9">
+<div style="width: 1600px; height: 900px; box-sizing: border-box; background: #F4EFE6; color: #0D0C0F; font-family: Inter, system-ui, sans-serif; font-weight: 500; display: grid; grid-template-columns: 480px minmax(0, 1fr); overflow: hidden">
+  <figure style="position: relative; margin: 0; height: 900px; overflow: hidden; background: #E9E2D5">
+    <img src="img/rasgo-9.jpg" alt="Ilustración: tres lápidas en un páramo con brezo; a lo lejos, dos figuras tenues" style="width: 100%; height: 100%; object-fit: cover; display: block">
+  </figure>
+  <div style="box-sizing: border-box; padding: 56px 88px 44px 80px; display: flex; flex-direction: column; min-width: 0">
+    <div style="display: flex; justify-content: space-between; align-items: center; gap: 24px"><span style="font-size: 14px; font-weight: 700; letter-spacing: 0.22em; text-transform: uppercase; color: #8C2420">Rasgo IX de IX</span><a class="pill" data-go="Main" role="link" tabindex="0" style="display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 18px 0 14px; border: 1px solid #C6B9A3; border-radius: 999px; color: #3A3630; text-decoration: none; font-size: 14px; font-weight: 600; letter-spacing: 0.04em"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="1"></rect><rect x="13.5" y="4" width="6.5" height="6.5" rx="1"></rect><rect x="4" y="13.5" width="6.5" height="6.5" rx="1"></rect><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1"></rect></svg><span>Índice</span></a></div>
+    <h2 style="margin: 22px 0 0; font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 700; font-size: 60px; line-height: 1.04; letter-spacing: -0.01em"><span style="color: #8C2420; font-style: italic; margin-right: 18px">IX</span>Ambivalencia ideológica</h2>
+    <p style="margin: 14px 0 0; font-size: 22px; line-height: 1.6; color: #1F1C18">Ninguna forma insiste tanto «en yuxtaponer la potencial revolución y la posible reacción». Los extremos quedan «mucho menos resueltos de lo que los finales convencionales [...] pretenden».</p>
+    <section style="margin-top: 22px; padding-top: 20px; border-top: 1px solid #C6B9A3">
+      <div style="display: flex; align-items: baseline; gap: 18px; flex-wrap: wrap">
+        <span style="font-size: 13.5px; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: #8C2420">Ejemplo literario</span>
+        <span style="font-family: 'Cormorant Garamond', Georgia, serif; font-size: 32px; font-weight: 700">Emily Brontë, <i>Wuthering Heights</i> (1847)</span>
+      </div>
+      <div style="margin-top: 14px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr); column-gap: 44px">
+        <div style="display: flex; flex-direction: column; gap: 16px">
+          <blockquote style="margin: 0; font-family: 'Cormorant Garamond', Georgia, serif; font-style: italic; font-weight: 600; font-size: 30px; line-height: 1.28">“There’s Heathcliff and a woman yonder, under t’ nab,” […] “un’ I darnut pass ’em.”</blockquote>
+          <blockquote style="margin: 0; font-family: 'Cormorant Garamond', Georgia, serif; font-style: italic; font-weight: 600; font-size: 30px; line-height: 1.28">“…and wondered how any one could ever imagine unquiet slumbers for the sleepers in that quiet earth.”</blockquote>
+          <p style="margin: 0; font-size: 15px; line-height: 1.5; color: #4A453E">Cap. XXXIV: un pastorcillo habla con Nelly Dean, que lo cuenta a Lockwood; la segunda cita es la última frase de la novela. En español: <i>Cumbres borrascosas</i>.</p>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 8px">
+          <p style="margin: 0; font-size: 12.5px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: #4A453E">Traducción propia</p>
+          <p style="margin: 0; font-size: 18.5px; line-height: 1.55; color: #1F1C18">«Ahí están Heathcliff y una mujer, allá bajo el risco… y no me atrevo a pasar.» / «…y me pregunté cómo alguien podría imaginar sueños inquietos para los que duermen en esa tierra tranquila.»</p>
+          <p style="margin: 14px 0 0; font-size: 12.5px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: #4A453E">Por qué lo ilustra</p>
+          <p style="margin: 0; font-size: 18.5px; line-height: 1.55; color: #1F1C18">Heathcliff, un expósito sin apellido, se adueña de las dos casas: la revolución. Al morir él, Hareton y la segunda Catherine restauran el orden y se casarán «on New Year’s Day»: la reacción. Pero un pastorcillo ve a los fantasmas, y la frase final de Lockwood afirma una paz que el relato desmiente.</p>
+        </div>
+      </div>
+    </section>
+    <nav aria-label="Navegación entre diapositivas" style="margin-top: auto; padding-top: 14px; display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; column-gap: 24px"><a class="bt bt-ghost" data-go="R8" role="link" tabindex="0" style="justify-self: start; display: inline-flex; align-items: center; gap: 14px; min-height: 58px; padding: 0 24px 0 8px; border: 1px solid #C6B9A3; border-radius: 999px; background-color: rgba(255, 255, 255, 0.4); color: #1F1C18; text-decoration: none; max-width: 100%; box-sizing: border-box"><span class="bt-ic" style="flex: none; display: grid; place-items: center; width: 42px; height: 42px; border-radius: 999px; background-color: #E6DDCD; color: #8C2420"><svg class="bt-arr" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"></path><path d="M11 6l-6 6 6 6"></path></svg></span><span style="display: flex; flex-direction: column; gap: 3px; min-width: 0"><span style="font-size: 11px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: #6B645A">Anterior</span><span style="font-size: 17px; font-weight: 600; line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">El artificio</span></span></a><div style="display: flex; flex-direction: column; align-items: center; gap: 0"><div style="display: flex; align-items: center"><a class="seg" data-go="R1" role="link" tabindex="0" aria-label="Rasgo I" style="display: grid; place-items: center; height: 40px; padding: 0 3px; text-decoration: none"><span class="seg-bar" style="display: block; width: 22px; height: 5px; border-radius: 3px; background-color: #CFC3AE"></span></a><a class="seg" data-go="R2" role="link" tabindex="0" aria-label="Rasgo II" style="display: grid; place-items: center; height: 40px; padding: 0 3px; text-decoration: none"><span class="seg-bar" style="display: block; width: 22px; height: 5px; border-radius: 3px; background-color: #CFC3AE"></span></a><a class="seg" data-go="R3" role="link" tabindex="0" aria-label="Rasgo III" style="display: grid; place-items: center; height: 40px; padding: 0 3px; text-decoration: none"><span class="seg-bar" style="display: block; width: 22px; height: 5px; border-radius: 3px; background-color: #CFC3AE"></span></a><a class="seg" data-go="R4" role="link" tabindex="0" aria-label="Rasgo IV" style="display: grid; place-items: center; height: 40px; padding: 0 3px; text-decoration: none"><span class="seg-bar" style="display: block; width: 22px; height: 5px; border-radius: 3px; background-color: #CFC3AE"></span></a><a class="seg" data-go="R5" role="link" tabindex="0" aria-label="Rasgo V" style="display: grid; place-items: center; height: 40px; padding: 0 3px; text-decoration: none"><span class="seg-bar" style="display: block; width: 22px; height: 5px; border-radius: 3px; background-color: #CFC3AE"></span></a><a class="seg" data-go="R6" role="link" tabindex="0" aria-label="Rasgo VI" style="display: grid; place-items: center; height: 40px; padding: 0 3px; text-decoration: none"><span class="seg-bar" style="display: block; width: 22px; height: 5px; border-radius: 3px; background-color: #CFC3AE"></span></a><a class="seg" data-go="R7" role="link" tabindex="0" aria-label="Rasgo VII" style="display: grid; place-items: center; height: 40px; padding: 0 3px; text-decoration: none"><span class="seg-bar" style="display: block; width: 22px; height: 5px; border-radius: 3px; background-color: #CFC3AE"></span></a><a class="seg" data-go="R8" role="link" tabindex="0" aria-label="Rasgo VIII" style="display: grid; place-items: center; height: 40px; padding: 0 3px; text-decoration: none"><span class="seg-bar" style="display: block; width: 22px; height: 5px; border-radius: 3px; background-color: #CFC3AE"></span></a><a class="seg" data-go="R9" role="link" tabindex="0" aria-label="Rasgo IX" aria-current="page" style="display: grid; place-items: center; height: 40px; padding: 0 3px; text-decoration: none"><span class="seg-bar" style="display: block; width: 36px; height: 5px; border-radius: 3px; background-color: #8C2420"></span></a></div><span style="font-size: 13px; font-weight: 600; letter-spacing: 0.22em; color: #5A544B">09 / 09</span></div><a class="bt bt-solid" data-go="Obras" role="link" tabindex="0" style="justify-self: end; display: inline-flex; align-items: center; gap: 16px; min-height: 58px; padding: 0 8px 0 26px; border-radius: 999px; background-color: #8C2420; color: #F4EFE6; text-decoration: none; box-shadow: 0 8px 22px -12px rgba(80, 18, 14, 0.75); max-width: 100%; box-sizing: border-box"><span style="display: flex; flex-direction: column; gap: 3px; text-align: right; min-width: 0"><span style="font-size: 11px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: #F0D9C8">Siguiente</span><span style="font-size: 17px; font-weight: 600; line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">Obras citadas</span></span><span class="bt-ic" style="flex: none; display: grid; place-items: center; width: 42px; height: 42px; border-radius: 999px; background-color: #F4EFE6; color: #8C2420"><svg class="bt-arr" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="M13 6l6 6-6 6"></path></svg></span></a></nav>
+  </div>
+</div>
+<img class="dk-tex" src="img/papel.jpg" alt="" aria-hidden="true">
+<svg aria-hidden="true" width="1600" height="900" viewBox="0 0 1600 900" style="position: absolute; inset: 0; pointer-events: none"><polygon points="0,0 101.6,0.0 0.0,102.4" fill="#3A2A18" fill-opacity="0.05"></polygon><line x1="101.6" y1="0.0" x2="0.0" y2="102.4" stroke="#3A2A18" stroke-opacity="0.22" stroke-width="1"></line><line x1="103.0" y1="1.4" x2="1.4" y2="103.8" stroke="#FFFFFF" stroke-opacity="0.5" stroke-width="1"></line><polygon points="1600,0 1448.8,0.0 1600.0,104.5" fill="#3A2A18" fill-opacity="0.05"></polygon><line x1="1448.8" y1="0.0" x2="1600.0" y2="104.5" stroke="#3A2A18" stroke-opacity="0.22" stroke-width="1"></line><line x1="1447.4" y1="1.4" x2="1598.6" y2="105.9" stroke="#FFFFFF" stroke-opacity="0.5" stroke-width="1"></line><polygon points="1600,900 1499.8,900.0 1600.0,828.5" fill="#3A2A18" fill-opacity="0.05"></polygon><line x1="1499.8" y1="900.0" x2="1600.0" y2="828.5" stroke="#3A2A18" stroke-opacity="0.22" stroke-width="1"></line><line x1="1498.4" y1="898.6" x2="1598.6" y2="827.1" stroke="#FFFFFF" stroke-opacity="0.5" stroke-width="1"></line><polygon points="0,900 141.9,900.0 0.0,796.9" fill="#3A2A18" fill-opacity="0.05"></polygon><line x1="141.9" y1="900.0" x2="0.0" y2="796.9" stroke="#3A2A18" stroke-opacity="0.22" stroke-width="1"></line><line x1="143.3" y1="898.6" x2="1.4" y2="795.5" stroke="#FFFFFF" stroke-opacity="0.5" stroke-width="1"></line></svg>
+</div>
+<div class="dk-slide" data-i="10" data-name="Obras">
+<div style="width: 1600px; height: 900px; box-sizing: border-box; background: #F4EFE6; color: #0D0C0F; font-family: Inter, system-ui, sans-serif; font-weight: 500; padding: 56px 120px 44px; display: flex; flex-direction: column; overflow: hidden">
+  <div style="display: flex; justify-content: space-between; align-items: center; gap: 24px"><span style="font-size: 14px; font-weight: 700; letter-spacing: 0.22em; text-transform: uppercase; color: #8C2420">Bibliografía</span><a class="pill" data-go="Main" role="link" tabindex="0" style="display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 18px 0 14px; border: 1px solid #C6B9A3; border-radius: 999px; color: #3A3630; text-decoration: none; font-size: 14px; font-weight: 600; letter-spacing: 0.04em"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="1"></rect><rect x="13.5" y="4" width="6.5" height="6.5" rx="1"></rect><rect x="4" y="13.5" width="6.5" height="6.5" rx="1"></rect><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1"></rect></svg><span>Índice</span></a></div>
+  <h2 style="margin: 20px 0 0; font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 700; font-size: 60px; line-height: 1.04; letter-spacing: -0.01em"><span style="color: #8C2420; font-style: italic; margin-right: 18px">¶</span>Obras citadas</h2>
+  <p style="margin: 14px 0 0; font-size: 18px; line-height: 1.55; color: #1F1C18">Marco teórico: Jerrold E. Hogle, «Introducción. El gótico en la cultura occidental», en J. E. Hogle (ed.), <i>The Cambridge Companion to Gothic Fiction</i>, Cambridge University Press, 2002.</p>
+  <ul style="list-style: none; margin: 28px 0 0; padding: 24px 0 0; border-top: 1px solid #C6B9A3; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(6, auto); grid-auto-flow: column; column-gap: 64px; row-gap: 16px; font-size: 18px; line-height: 1.45; color: #1F1C18">
+    <li>Bécquer, Gustavo Adolfo. «El monte de las ánimas» (1861). En <i>Obras</i>, t. II. Madrid: Librería de Fernando Fe, 1885.</li>
+    <li>Brontë, Emily. <i>Wuthering Heights</i>. Londres: Thomas Cautley Newby, 1847.</li>
+    <li>Burke, Edmund. <i>A Philosophical Enquiry into the Origin of Our Ideas of the Sublime and Beautiful</i>. Londres: R. y J. Dodsley, 1757.</li>
+    <li>Lewis, Matthew G. <i>The Monk: A Romance</i>. Londres: J. Bell, 1796.</li>
+    <li>Poe, Edgar Allan. «The Fall of the House of Usher». <i>Burton’s Gentleman’s Magazine</i>, septiembre de 1839.</li>
+    <li>Radcliffe, Ann. <i>The Mysteries of Udolpho</i>. Londres: G. G. y J. Robinson, 1794.</li>
+    <li>Radcliffe, Ann. «On the Supernatural in Poetry». <i>The New Monthly Magazine</i>, vol. 16, 1826, pp. 145–152.</li>
+    <li>Shelley, Mary. <i>Frankenstein; or, The Modern Prometheus</i>. Londres: Lackington, Hughes, Harding, Mavor &amp; Jones, 1818.</li>
+    <li>Stevenson, Robert Louis. <i>Strange Case of Dr Jekyll and Mr Hyde</i>. Londres: Longmans, Green, and Co., 1886.</li>
+    <li>Stoker, Bram. <i>Dracula</i>. Westminster: Archibald Constable and Co., 1897.</li>
+    <li>Walpole, Horace. <i>The Castle of Otranto</i>. Londres: Thomas Lownds, 1764 (con fecha de 1765); 2.ª ed., 1765.</li>
+  </ul>
+  <p style="margin: 26px 0 0; padding-top: 18px; border-top: 1px solid #C6B9A3; font-size: 15px; line-height: 1.55; color: #4A453E">Las citas se cotejaron con los textos digitalizados de Project Gutenberg, Wikisource y archive.org. Las traducciones al español son propias. En Bécquer se moderniza la ortografía («jirones» por «girones», «a» por «á»). <i>Frankenstein</i> se cita por la edición de 1818.</p>
+  <nav aria-label="Navegación entre diapositivas" style="margin-top: auto; padding-top: 14px; display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; column-gap: 24px"><a class="bt bt-ghost" data-go="R9" role="link" tabindex="0" style="justify-self: start; display: inline-flex; align-items: center; gap: 14px; min-height: 58px; padding: 0 24px 0 8px; border: 1px solid #C6B9A3; border-radius: 999px; background-color: rgba(255, 255, 255, 0.4); color: #1F1C18; text-decoration: none; max-width: 100%; box-sizing: border-box"><span class="bt-ic" style="flex: none; display: grid; place-items: center; width: 42px; height: 42px; border-radius: 999px; background-color: #E6DDCD; color: #8C2420"><svg class="bt-arr" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"></path><path d="M11 6l-6 6 6 6"></path></svg></span><span style="display: flex; flex-direction: column; gap: 3px; min-width: 0"><span style="font-size: 11px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: #6B645A">Anterior</span><span style="font-size: 17px; font-weight: 600; line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">Ambivalencia ideológica</span></span></a><div style="display: flex; flex-direction: column; align-items: center; gap: 0"><div style="display: flex; align-items: center"><a class="seg" data-go="R1" role="link" tabindex="0" aria-label="Rasgo I" style="display: grid; place-items: center; height: 40px; padding: 0 3px; text-decoration: none"><span class="seg-bar" style="display: block; width: 22px; height: 5px; border-radius: 3px; background-color: #CFC3AE"></span></a><a class="seg" data-go="R2" role="link" tabindex="0" aria-label="Rasgo II" style="display: grid; place-items: center; height: 40px; padding: 0 3px; text-decoration: none"><span class="seg-bar" style="display: block; width: 22px; height: 5px; border-radius: 3px; background-color: #CFC3AE"></span></a><a class="seg" data-go="R3" role="link" tabindex="0" aria-label="Rasgo III" style="display: grid; place-items: center; height: 40px; padding: 0 3px; text-decoration: none"><span class="seg-bar" style="display: block; width: 22px; height: 5px; border-radius: 3px; background-color: #CFC3AE"></span></a><a class="seg" data-go="R4" role="link" tabindex="0" aria-label="Rasgo IV" style="display: grid; place-items: center; height: 40px; padding: 0 3px; text-decoration: none"><span class="seg-bar" style="display: block; width: 22px; height: 5px; border-radius: 3px; background-color: #CFC3AE"></span></a><a class="seg" data-go="R5" role="link" tabindex="0" aria-label="Rasgo V" style="display: grid; place-items: center; height: 40px; padding: 0 3px; text-decoration: none"><span class="seg-bar" style="display: block; width: 22px; height: 5px; border-radius: 3px; background-color: #CFC3AE"></span></a><a class="seg" data-go="R6" role="link" tabindex="0" aria-label="Rasgo VI" style="display: grid; place-items: center; height: 40px; padding: 0 3px; text-decoration: none"><span class="seg-bar" style="display: block; width: 22px; height: 5px; border-radius: 3px; background-color: #CFC3AE"></span></a><a class="seg" data-go="R7" role="link" tabindex="0" aria-label="Rasgo VII" style="display: grid; place-items: center; height: 40px; padding: 0 3px; text-decoration: none"><span class="seg-bar" style="display: block; width: 22px; height: 5px; border-radius: 3px; background-color: #CFC3AE"></span></a><a class="seg" data-go="R8" role="link" tabindex="0" aria-label="Rasgo VIII" style="display: grid; place-items: center; height: 40px; padding: 0 3px; text-decoration: none"><span class="seg-bar" style="display: block; width: 22px; height: 5px; border-radius: 3px; background-color: #CFC3AE"></span></a><a class="seg" data-go="R9" role="link" tabindex="0" aria-label="Rasgo IX" style="display: grid; place-items: center; height: 40px; padding: 0 3px; text-decoration: none"><span class="seg-bar" style="display: block; width: 22px; height: 5px; border-radius: 3px; background-color: #CFC3AE"></span></a></div><span style="font-size: 13px; font-weight: 600; letter-spacing: 0.22em; color: #5A544B">FIN</span></div><a class="bt bt-solid" data-go="Main" role="link" tabindex="0" style="justify-self: end; display: inline-flex; align-items: center; gap: 16px; min-height: 58px; padding: 0 8px 0 26px; border-radius: 999px; background-color: #8C2420; color: #F4EFE6; text-decoration: none; box-shadow: 0 8px 22px -12px rgba(80, 18, 14, 0.75); max-width: 100%; box-sizing: border-box"><span style="display: flex; flex-direction: column; gap: 3px; text-align: right; min-width: 0"><span style="font-size: 11px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: #F0D9C8">Fin</span><span style="font-size: 17px; font-weight: 600; line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">Volver a la portada</span></span><span class="bt-ic" style="flex: none; display: grid; place-items: center; width: 42px; height: 42px; border-radius: 999px; background-color: #F4EFE6; color: #8C2420"><svg class="bt-arr" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="M13 6l6 6-6 6"></path></svg></span></a></nav>
+</div>
+<img class="dk-tex" src="img/papel.jpg" alt="" aria-hidden="true">
+<svg aria-hidden="true" width="1600" height="900" viewBox="0 0 1600 900" style="position: absolute; inset: 0; pointer-events: none"><polygon points="0,0 86.6,0.0 0.0,142.4" fill="#3A2A18" fill-opacity="0.05"></polygon><line x1="86.6" y1="0.0" x2="0.0" y2="142.4" stroke="#3A2A18" stroke-opacity="0.22" stroke-width="1"></line><line x1="88.0" y1="1.4" x2="1.4" y2="143.8" stroke="#FFFFFF" stroke-opacity="0.5" stroke-width="1"></line><polygon points="1600,0 1483.9,0.0 1600.0,113.5" fill="#3A2A18" fill-opacity="0.05"></polygon><line x1="1483.9" y1="0.0" x2="1600.0" y2="113.5" stroke="#3A2A18" stroke-opacity="0.22" stroke-width="1"></line><line x1="1482.5" y1="1.4" x2="1598.6" y2="114.9" stroke="#FFFFFF" stroke-opacity="0.5" stroke-width="1"></line><polygon points="1600,900 1466.1,900.0 1600.0,787.5" fill="#3A2A18" fill-opacity="0.05"></polygon><line x1="1466.1" y1="900.0" x2="1600.0" y2="787.5" stroke="#3A2A18" stroke-opacity="0.22" stroke-width="1"></line><line x1="1464.7" y1="898.6" x2="1598.6" y2="786.1" stroke="#FFFFFF" stroke-opacity="0.5" stroke-width="1"></line><polygon points="0,900 147.5,900.0 0.0,796.9" fill="#3A2A18" fill-opacity="0.05"></polygon><line x1="147.5" y1="900.0" x2="0.0" y2="796.9" stroke="#3A2A18" stroke-opacity="0.22" stroke-width="1"></line><line x1="148.9" y1="898.6" x2="1.4" y2="795.5" stroke="#FFFFFF" stroke-opacity="0.5" stroke-width="1"></line></svg>
+</div>
+<video class="dk-vid" data-k="u0" src="video/despliegue-00.mp4" preload="auto" muted playsinline aria-hidden="true"></video>
+<video class="dk-vid" data-k="c0" src="video/arrugado-00.mp4" preload="auto" muted playsinline aria-hidden="true"></video>
+<video class="dk-vid" data-k="u1" src="video/despliegue-01.mp4" preload="none" muted playsinline aria-hidden="true"></video>
+<video class="dk-vid" data-k="c1" src="video/arrugado-01.mp4" preload="none" muted playsinline aria-hidden="true"></video>
+<video class="dk-vid" data-k="u2" src="video/despliegue-02.mp4" preload="none" muted playsinline aria-hidden="true"></video>
+<video class="dk-vid" data-k="c2" src="video/arrugado-02.mp4" preload="none" muted playsinline aria-hidden="true"></video>
+<video class="dk-vid" data-k="u3" src="video/despliegue-03.mp4" preload="none" muted playsinline aria-hidden="true"></video>
+<video class="dk-vid" data-k="c3" src="video/arrugado-03.mp4" preload="none" muted playsinline aria-hidden="true"></video>
+<video class="dk-vid" data-k="u4" src="video/despliegue-04.mp4" preload="none" muted playsinline aria-hidden="true"></video>
+<video class="dk-vid" data-k="c4" src="video/arrugado-04.mp4" preload="none" muted playsinline aria-hidden="true"></video>
+<video class="dk-vid" data-k="u5" src="video/despliegue-05.mp4" preload="none" muted playsinline aria-hidden="true"></video>
+<video class="dk-vid" data-k="c5" src="video/arrugado-05.mp4" preload="none" muted playsinline aria-hidden="true"></video>
+<video class="dk-vid" data-k="u6" src="video/despliegue-06.mp4" preload="none" muted playsinline aria-hidden="true"></video>
+<video class="dk-vid" data-k="c6" src="video/arrugado-06.mp4" preload="none" muted playsinline aria-hidden="true"></video>
+<video class="dk-vid" data-k="u7" src="video/despliegue-07.mp4" preload="none" muted playsinline aria-hidden="true"></video>
+<video class="dk-vid" data-k="c7" src="video/arrugado-07.mp4" preload="none" muted playsinline aria-hidden="true"></video>
+<video class="dk-vid" data-k="u8" src="video/despliegue-08.mp4" preload="none" muted playsinline aria-hidden="true"></video>
+<video class="dk-vid" data-k="c8" src="video/arrugado-08.mp4" preload="none" muted playsinline aria-hidden="true"></video>
+<video class="dk-vid" data-k="u9" src="video/despliegue-09.mp4" preload="none" muted playsinline aria-hidden="true"></video>
+<video class="dk-vid" data-k="c9" src="video/arrugado-09.mp4" preload="none" muted playsinline aria-hidden="true"></video>
+<video class="dk-vid" data-k="u10" src="video/despliegue-10.mp4" preload="none" muted playsinline aria-hidden="true"></video>
+<video class="dk-vid" data-k="c10" src="video/arrugado-10.mp4" preload="none" muted playsinline aria-hidden="true"></video>
+</div>
+<div class="dk-ui" role="toolbar" aria-label="Controles de la presentación">
+<button class="dk-btn" type="button" data-act="fs" aria-label="Pantalla completa (F)" title="Pantalla completa (F)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5"></path><path d="M20 9V4h-5"></path><path d="M4 15v5h5"></path><path d="M20 15v5h-5"></path></svg><span class="dk-fs-text">Pantalla completa</span></button>
+</div>
+<div class="dk-toast" role="status"></div>
+</div>
+</div>
+<script>
+
+class Base {
+  constructor() { this.state = {}; }
+  setState(p) { Object.assign(this.state, p); this.apply(); }
+  apply() {
+    const v = this.renderVals();
+    const root = document.querySelector('.dk-root');
+    if (root) root.className = 'dk-root ' + v.rootCls;
+    const b = document.querySelector('.dk-btn[data-act="fs"]');
+    if (b) { b.setAttribute('aria-label', v.fsLabel); b.setAttribute('title', v.fsLabel); }
+    const ft = document.querySelector('.dk-fs-text');
+    if (ft) ft.textContent = v.fsText;
+    const to = document.querySelector('.dk-toast');
+    if (to) { to.className = v.toastCls; to.textContent = v.toast; }
+  }
+}
+
+
+class Presentacion extends Base {
+  constructor(props) {
+    super(props);
+    this.state = { ready: false, ui: true, toast: '', fs: false, rot: false };
+    this.cur = 0;
+    this.busy = false;
+    this.pending = null;
+    this.token = 0;
+    this.shown = null;
+    this.rotOn = false;
+    this.rotNow = false;
+    this.onClick = this.onClick.bind(this);
+    this.onKey = this.onKey.bind(this);
+    this.onMove = this.onMove.bind(this);
+    this.onFs = this.onFs.bind(this);
+  }
+  q(sel) { return document.querySelector(sel); }
+  vid(kind, i) { return this.q('.dk-vid[data-k="' + kind + i + '"]'); }
+  editing() { return document.body.hasAttribute('data-dc-editor-on'); }
+  mq(s) { return !!(window.matchMedia && window.matchMedia(s).matches); }
+  reduced() { return this.mq('(prefers-reduced-motion: reduce)'); }
+  touch() { return this.mq('(hover: none)') || this.mq('(pointer: coarse)'); }
+
+  componentDidMount() {
+    this.names = Array.prototype.map.call(document.querySelectorAll('.dk-slide'), (s) => s.getAttribute('data-name'));
+    this.n = this.names.length;
+    Array.prototype.forEach.call(document.querySelectorAll('.dk-vid'), (v) => {
+      v.muted = true; v.defaultMuted = true; v.playsInline = true;
+      v.setAttribute('playsinline', ''); v.setAttribute('webkit-playsinline', '');
+    });
+    this.fit = () => {
+      const root = this.q('.dk-root'), view = this.q('.dk-view'), st = this.q('.dk-stage');
+      if (!root || !view || !st) return;
+      const W = root.clientWidth || window.innerWidth, H = root.clientHeight || window.innerHeight;
+      const rot = this.rotOn && H > W;
+      const vw = rot ? H : W, vh = rot ? W : H;
+      view.style.width = vw + 'px';
+      view.style.height = vh + 'px';
+      view.style.transform = 'translate(-50%,-50%)' + (rot ? ' rotate(90deg)' : '');
+      const s = Math.min(vw / 1600, vh / 900);
+      st.style.transform = 'translate(-50%,-50%) scale(' + s + ')';
+      this.rotNow = rot;
+    };
+    const root = this.q('.dk-root');
+    if (window.ResizeObserver && root) { this.ro = new ResizeObserver(this.fit); this.ro.observe(root); }
+    this.onResize = () => this.fit();
+    window.addEventListener('resize', this.onResize);
+    document.addEventListener('fullscreenchange', this.onFs);
+    document.addEventListener('webkitfullscreenchange', this.onFs);
+    this.fit();
+    this.obs = new MutationObserver(() => this.sync());
+    this.obs.observe(document.body, { attributes: true, attributeFilter: ['data-dc-editor-on'] });
+    this.sync();
+  }
+
+  componentWillUnmount() {
+    if (this.ro) this.ro.disconnect();
+    if (this.obs) this.obs.disconnect();
+    window.removeEventListener('resize', this.onResize);
+    document.removeEventListener('fullscreenchange', this.onFs);
+    document.removeEventListener('webkitfullscreenchange', this.onFs);
+    clearTimeout(this.uiTimer); clearTimeout(this.toastTimer); clearTimeout(this.swapTimer);
+    this.token++;
+  }
+
+  // ---- interacción: todo en la propia lámina ----
+  onClick(e) {
+    if (this.editing()) return;
+    const t = e.target;
+    const act = t.closest && t.closest('[data-act]');
+    if (act) {
+      e.preventDefault();
+      e.stopPropagation();
+      if (act.getAttribute('data-act') === 'fs') this.toggleFs();
+      this.poke();
+      return;
+    }
+    const g = t.closest && t.closest('[data-go]');
+    if (g) { e.preventDefault(); this.go(this.names.indexOf(g.getAttribute('data-go'))); return; }
+    const stage = t.closest && t.closest('.dk-stage');
+    if (stage) {
+      let back = false;
+      if (this.touch()) {
+        const r = stage.getBoundingClientRect();
+        const x = this.rotNow ? (e.clientY - r.top) / (r.height || 1) : (e.clientX - r.left) / (r.width || 1);
+        back = x < 0.3;
+      }
+      this.go(back ? this.cur - 1 : this.cur + 1);
+    }
+    this.focusRoot();
+  }
+  onKey(e) {
+    if (this.editing() || e.altKey || e.ctrlKey || e.metaKey) return;
+    const k = e.key;
+    const a = e.target;
+    if ((k === 'Enter' || k === ' ') && a && a.getAttribute && a.getAttribute('data-go')) { e.preventDefault(); this.go(this.names.indexOf(a.getAttribute('data-go'))); return; }
+    if ((k === 'Enter' || k === ' ') && a && a.classList && a.classList.contains('dk-btn')) return;
+    let used = true;
+    if (k === 'ArrowRight' || k === 'ArrowDown' || k === 'PageDown' || k === ' ' || k === 'Enter') this.go(this.cur + 1);
+    else if (k === 'ArrowLeft' || k === 'ArrowUp' || k === 'PageUp' || k === 'Backspace') this.go(this.cur - 1);
+    else if (k === 'Home') this.go(0);
+    else if (k === 'End') this.go(this.n - 1);
+    else if (k === 'f' || k === 'F') this.toggleFs();
+    else if (k === 'Escape' && this.rotOn) this.setRot(false);
+    else used = false;
+    if (used) { e.preventDefault(); e.stopPropagation(); }
+  }
+  onMove() { this.poke(); }
+  focusRoot() {
+    const r = this.q('.dk-root');
+    const a = document.activeElement;
+    if (r && a !== r && !(a && a !== document.body && r.contains(a))) {
+      try { r.focus({ preventScroll: true }); } catch (e) {}
+    }
+  }
+  poke(ms) {
+    if (this.editing()) return;
+    if (!this.state.ui) this.setState({ ui: true });
+    clearTimeout(this.uiTimer);
+    this.uiTimer = setTimeout(() => this.setState({ ui: false }), ms || 2600);
+  }
+
+  // ---- pantalla completa ----
+  fsEl() { return document.fullscreenElement || document.webkitFullscreenElement; }
+  canFs() {
+    const d = document, el = d.documentElement;
+    return !!((el.requestFullscreen || el.webkitRequestFullscreen) && (d.fullscreenEnabled || d.webkitFullscreenEnabled));
+  }
+  onFs() { this.fit(); this.setState({ fs: !!this.fsEl() }); }
+  setRot(on) {
+    this.rotOn = on;
+    this.fit();
+    this.setState({ rot: on });
+  }
+  toggleFs() {
+    const d = document;
+    if (this.rotOn) { this.setRot(false); this.toast(''); return; }
+    if (this.fsEl()) { (d.exitFullscreen || d.webkitExitFullscreen).call(d); return; }
+    if (this.canFs()) {
+      const el = d.documentElement;
+      const req = el.requestFullscreen || el.webkitRequestFullscreen;
+      try {
+        const p = req.call(el);
+        if (p && p.then) p.then(() => {
+          if (this.touch() && screen.orientation && screen.orientation.lock) screen.orientation.lock('landscape').catch(() => {});
+        }, () => this.fallbackFs());
+      } catch (e) { this.fallbackFs(); }
+      return;
+    }
+    this.fallbackFs();
+  }
+  fallbackFs() {
+    if (this.touch()) {
+      const r = this.q('.dk-root');
+      if (r && r.clientHeight > r.clientWidth) {
+        this.setRot(true);
+        this.toast('Gira el teléfono hacia la izquierda para verla en grande. «Salir» la devuelve.');
+      } else {
+        this.toast('En el teléfono, el navegador no deja que una página use la pantalla completa. La lámina ya ocupa todo el espacio disponible.');
+      }
+      return;
+    }
+    this.toast('Este visor no deja que la lámina abra la pantalla completa. Usa la del navegador (⌃⌘F en Mac, F11 en Windows): la presentación se ajusta sola a toda la pantalla.');
+  }
+  toast(msg) {
+    this.setState({ toast: msg });
+    clearTimeout(this.toastTimer);
+    if (msg) this.toastTimer = setTimeout(() => this.setState({ toast: '' }), 6500);
+  }
+
+  showSlide(i) {
+    Array.prototype.forEach.call(document.querySelectorAll('.dk-slide'), (s) => {
+      if (s.getAttribute('data-i') === String(i)) s.classList.add('on'); else s.classList.remove('on');
+    });
+  }
+  slideEl(i) { return this.q('.dk-slide[data-i="' + i + '"]'); }
+  unlift() { Array.prototype.forEach.call(document.querySelectorAll('.dk-slide.lift, .dk-slide.ghost'), (s) => s.classList.remove('lift', 'ghost')); }
+  wait(ms) { return new Promise((r) => setTimeout(r, ms)); }
+  // La lámina real aparece sobre el vídeo y se funde con él, para que el paso entre ambos no se note.
+  async fadeIn(i, tok) {
+    const T = this.slideEl(i);
+    if (!T) return;
+    T.classList.add('lift', 'ghost');
+    this.showSlide(i);
+    await this.frame();
+    if (tok !== this.token) return;
+    T.classList.remove('ghost');
+    await this.wait(430);
+  }
+  hideVideos() {
+    this.unlift();
+    Array.prototype.forEach.call(document.querySelectorAll('.dk-vid'), (v) => {
+      v.classList.remove('on', 'top', 'fade');
+      if (!v.paused) v.pause();
+    });
+  }
+
+  // ---- vídeo ----
+  load(v) { if (v && v.preload !== 'auto') { v.preload = 'auto'; v.load(); } }
+  // Safari en iPhone no descarga un vídeo hasta que se reproduce: se reproduce un instante, invisible, y se detiene.
+  prime(v) {
+    if (!v || v.readyState >= 3 || v.dkPrimed) return;
+    v.dkPrimed = true;
+    this.load(v);
+    setTimeout(() => {
+      if (v.readyState >= 3 || v.classList.contains('on')) return;
+      const stop = () => { if (!v.classList.contains('on')) v.pause(); };
+      const p = v.play();
+      if (p && p.then) p.then(stop, () => {}); else stop();
+    }, 350);
+  }
+  ready(v, ms) {
+    return new Promise((res) => {
+      if (!v) return res(false);
+      this.prime(v);
+      if (v.readyState >= 4) return res(true);
+      let done = false;
+      const fin = () => { if (done) return; done = true; v.removeEventListener('canplaythrough', fin); clearTimeout(t); res(v.readyState >= 2); };
+      v.addEventListener('canplaythrough', fin);
+      const t = setTimeout(fin, ms || 2500);
+    });
+  }
+  seek(v, time) {
+    return new Promise((res) => {
+      if (v.readyState < 1) return res();
+      if (Math.abs(v.currentTime - time) < 0.005 && v.readyState >= 2) return res();
+      let done = false;
+      const fin = () => { if (done) return; done = true; v.removeEventListener('seeked', fin); clearTimeout(t); res(); };
+      v.addEventListener('seeked', fin);
+      const t = setTimeout(fin, 1200);
+      try { v.currentTime = time; } catch (e) { fin(); }
+    });
+  }
+  // Arranca el vídeo y avisa cuando de verdad está reproduciéndose (false si el navegador lo impide).
+  start(v, rate, ms) {
+    return new Promise((res) => {
+      let done = false;
+      const fin = (ok) => { if (done) return; done = true; v.removeEventListener('playing', onp); clearTimeout(t); res(ok); };
+      const onp = () => requestAnimationFrame(() => fin(true));
+      v.addEventListener('playing', onp);
+      const t = setTimeout(() => fin(!v.paused && v.readyState >= 2), ms || 900);
+      v.playbackRate = rate || 1;
+      const p = v.play();
+      if (p && p.then) p.then(() => { if (v.readyState >= 3) onp(); }, () => fin(false));
+    });
+  }
+  nearEnd(v, lead) {
+    return new Promise((res) => {
+      let done = false;
+      const fin = () => { if (done) return; done = true; v.removeEventListener('ended', fin); clearTimeout(t); res(); };
+      v.addEventListener('ended', fin);
+      const left = ((v.duration || 2) - v.currentTime) / (v.playbackRate || 1) - (lead || 0);
+      const t = setTimeout(fin, Math.max(0, left * 1000));
+    });
+  }
+  frame() { return new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))); }
+
+  preloadAround(i) {
+    [this.vid('c', i), this.vid('u', i + 1), this.vid('u', i - 1), this.vid('c', i + 1)].forEach((v) => this.prime(v));
+  }
+  settle(i) {
+    this.busy = false;
+    this.preloadAround(i);
+    this.next_();
+  }
+
+  // ---- estados ----
+  sync() {
+    const play = !this.editing();
+    if (play === this.shown) return;
+    this.shown = play;
+    this.token++;
+    this.busy = false;
+    this.pending = null;
+    clearTimeout(this.swapTimer);
+    if (!play) {
+      this.cur = 0;
+      clearTimeout(this.toastTimer);
+      this.rotOn = false;
+      this.fit();
+      this.hideVideos();
+      this.showSlide(0);
+      this.setState({ ui: false, ready: true, toast: '', rot: false });
+      return;
+    }
+    this.intro(this.cur);
+  }
+
+  async intro(i) {
+    const tok = ++this.token;
+    const U = this.vid('u', i);
+    const done = () => { this.showSlide(i); if (U) { U.classList.remove('on'); U.pause(); } this.settle(i); this.focusRoot(); this.poke(4000); };
+    if (this.reduced() || !U) { this.setState({ ready: true }); done(); return; }
+    this.busy = true;
+    this.hideVideos();
+    this.showSlide(-1);
+    this.setState({ ready: true });
+    this.load(U);
+    await this.seek(U, 0.15);
+    if (tok !== this.token) return;
+    const ok = await this.start(U, 1.05, 4000);
+    if (tok !== this.token) return;
+    if (!ok) { done(); return; }
+    U.classList.add('on');
+    await this.nearEnd(U, 0.6);
+    if (tok !== this.token) return;
+    await this.fadeIn(i, tok);
+    if (tok !== this.token) return;
+    this.unlift();
+    done();
+  }
+
+  async go(j) {
+    if (this.editing() || isNaN(j) || j < 0 || j >= this.n) return;
+    if (this.busy) { this.pending = j; return; }
+    if (j === this.cur) return;
+    const i = this.cur;
+    const tok = this.token;
+    const A = this.vid('c', i), B = this.vid('u', j);
+    this.cur = j;
+    const cut = () => { this.hideVideos(); this.showSlide(j); this.settle(j); };
+    if (this.reduced() || !A || !B) { cut(); return; }
+    this.busy = true;
+    await Promise.all([this.ready(A, 2500), this.ready(B, 2500)]);
+    if (tok !== this.token) return;
+    if (A.readyState < 2 || B.readyState < 2) { cut(); return; }
+    await Promise.all([this.seek(A, 0), this.seek(B, 22 / 48 + 0.001)]);
+    if (tok !== this.token) return;
+    // 1. la lámina se arruga: la lámina real queda encima y se desvanece mientras el papel empieza a arrugarse
+    const S = this.slideEl(i);
+    if (S) S.classList.add('lift');
+    A.classList.add('on');
+    const okA = await this.start(A, 1, 900);
+    if (tok !== this.token) return;
+    if (!okA) { cut(); return; }
+    if (S) { await this.frame(); S.classList.add('ghost'); }
+    // 2. hecha bola, la misma bola pasa a ser la de la lámina siguiente
+    await this.nearEnd(A, 0.05);
+    if (tok !== this.token) return;
+    this.showSlide(-1);
+    this.unlift();
+    B.classList.add('fade', 'top');
+    await this.frame();
+    B.classList.add('on');
+    const okB = await this.start(B, 1.1, 900);
+    if (tok !== this.token) return;
+    if (!okB) { cut(); return; }
+    this.swapTimer = setTimeout(() => { if (tok === this.token) { A.classList.remove('on'); A.pause(); } }, 160);
+    // 3. se despliega y, al final, la lámina real aparece fundiéndose sobre el papel
+    await this.nearEnd(B, 0.6);
+    if (tok !== this.token) return;
+    await this.fadeIn(j, tok);
+    if (tok !== this.token) return;
+    B.classList.remove('on', 'top', 'fade');
+    A.classList.remove('on');
+    this.unlift();
+    this.settle(j);
+  }
+
+  next_() {
+    if (this.pending !== null) { const p = this.pending; this.pending = null; if (p !== this.cur) this.go(p); }
+  }
+
+  renderVals() {
+    const s = this.state;
+    const out = s.fs || s.rot;
+    return {
+      rootCls: (s.ready ? 'dk-ready' : 'dk-wait') + (s.ui ? ' ui' : ''),
+      toast: s.toast,
+      toastCls: s.toast ? 'dk-toast on' : 'dk-toast',
+      fsLabel: out ? 'Salir de pantalla completa (F)' : 'Pantalla completa (F)',
+      fsText: out ? 'Salir' : 'Pantalla completa',
+      onClick: this.onClick,
+      onKey: this.onKey,
+      onMove: this.onMove,
+    };
+  }
+}
+
+
+document.addEventListener('DOMContentLoaded', () => {
+  const p = new Presentacion({});
+  const root = document.querySelector('.dk-root');
+  root.addEventListener('click', p.onClick);
+  document.addEventListener('keydown', p.onKey);
+  root.addEventListener('mousemove', p.onMove);
+  root.addEventListener('touchstart', p.onMove, { passive: true });
+  p.apply();
+  p.componentDidMount();
+});
+
+</script>
+</body>
+</html>
