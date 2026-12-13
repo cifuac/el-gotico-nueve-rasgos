@@ -119,7 +119,7 @@ body[data-dc-editor-on] .dk-ui{display:none}
 <div style="width: 1600px; height: 900px; box-sizing: border-box; background: #F4EFE6; color: #0D0C0F; font-family: Inter, system-ui, sans-serif; font-weight: 500; display: grid; grid-template-columns: 480px minmax(0, 1fr); overflow: hidden">
   <figure style="position: relative; margin: 0; height: 900px; overflow: hidden; background: #E9E2D5">
     <img src="img/rasgo-1.jpg" alt="Ilustración: una mansión ruinosa con una grieta en zigzag, reflejada en un estanque negro bajo una luna roja" style="width: 100%; height: 100%; object-fit: cover; display: block">
-    <video class="anim" src="video/anim-rasgo-1.mp4" muted loop playsinline preload="none" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block"></video>
+    <video class="anim" src="video/anim-rasgo-1.mp4" muted playsinline preload="none" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block"></video>
   </figure>
   <div style="box-sizing: border-box; padding: 56px 88px 44px 80px; display: flex; flex-direction: column; min-width: 0">
     <div style="display: flex; justify-content: space-between; align-items: center; gap: 24px"><span style="font-size: 14px; font-weight: 700; letter-spacing: 0.22em; text-transform: uppercase; color: #8C2420">Rasgo I de IX</span><a class="pill" data-go="Main" role="link" tabindex="0" style="display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 18px 0 14px; border: 1px solid #C6B9A3; border-radius: 999px; color: #3A3630; text-decoration: none; font-size: 14px; font-weight: 600; letter-spacing: 0.04em"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="1"></rect><rect x="13.5" y="4" width="6.5" height="6.5" rx="1"></rect><rect x="4" y="13.5" width="6.5" height="6.5" rx="1"></rect><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1"></rect></svg><span>Índice</span></a></div>
@@ -856,7 +856,7 @@ class Presentacion extends Base {
     await Promise.all([this.ready(A, 2500), this.ready(B, 2500)]);
     if (tok !== this.token) return;
     if (A.readyState < 2 || B.readyState < 2) { cut(); return; }
-    await Promise.all([this.seek(A, 0), this.seek(B, 22 / 48 + 0.001)]);
+    await Promise.all([this.seek(A, 0), this.seek(B, 24 / 60 + 0.001)]);
     if (tok !== this.token) return;
     // 1. la lámina se arruga: la lámina real queda encima y se desvanece mientras el papel empieza a arrugarse
     const S = this.slideEl(i);
@@ -874,7 +874,7 @@ class Presentacion extends Base {
     B.classList.add('fade', 'top');
     await this.frame();
     B.classList.add('on');
-    const okB = await this.start(B, 1.1, 900);
+    const okB = await this.start(B, 1, 900);
     if (tok !== this.token) return;
     if (!okB) { cut(); return; }
     this.swapTimer = setTimeout(() => { if (tok === this.token) { A.classList.remove('on'); A.pause(); } }, 160);
