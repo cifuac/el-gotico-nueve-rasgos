@@ -36,7 +36,7 @@ video.anim{opacity:0;transition:opacity .5s ease;pointer-events:none}video.anim.
 .seg:hover .seg-bar{background-color:#8C2420;transform:scaleY(1.5)}
 .bt:focus-visible,.pill:focus-visible,.seg:focus-visible,.row:focus-visible{outline:2px solid #C9A86A;outline-offset:3px;border-radius:999px}
 .row:focus-visible{border-radius:2px}
-.dk-slide.lift{z-index:5;visibility:visible;transition:opacity .42s ease}
+.dk-slide.lift{z-index:5;visibility:visible;transition:opacity .2s ease}
 .dk-slide.ghost{opacity:0}
 .dk-root{position:fixed;inset:0;overflow:hidden;background:#020302;-webkit-user-select:none;user-select:none;outline:none;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 .dk-root:not(.ui) .dk-stage{cursor:none}
@@ -718,7 +718,7 @@ class Presentacion extends Base {
     await this.frame();
     if (tok !== this.token) return;
     T.classList.remove('ghost');
-    await this.wait(430);
+    await this.wait(220);
   }
   hideVideos() {
     this.unlift();
@@ -835,7 +835,7 @@ class Presentacion extends Base {
     if (tok !== this.token) return;
     if (!ok) { done(); return; }
     U.classList.add('on');
-    await this.nearEnd(U, 0.6);
+    await this.nearEnd(U, 0.22);
     if (tok !== this.token) return;
     await this.fadeIn(i, tok);
     if (tok !== this.token) return;
@@ -880,7 +880,7 @@ class Presentacion extends Base {
     if (!okB) { cut(); return; }
     this.swapTimer = setTimeout(() => { if (tok === this.token) { A.classList.remove('on'); A.pause(); } }, 160);
     // 3. se despliega y, al final, la lámina real aparece fundiéndose sobre el papel
-    await this.nearEnd(B, 0.6);
+    await this.nearEnd(B, 0.22);
     if (tok !== this.token) return;
     await this.fadeIn(j, tok);
     if (tok !== this.token) return;
