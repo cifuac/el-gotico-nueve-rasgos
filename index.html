@@ -4,6 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#020302">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="El gótico">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%276%27 fill=%27%238C2420%27/%3E%3Cpath d=%27M8 28V15a8 9 0 0 1 16 0v13%27 fill=%27none%27 stroke=%27%23F4EFE6%27 stroke-width=%272.5%27/%3E%3C/svg%3E">
 <title>El gótico: nueve rasgos</title>
 <meta name="description" content="Presentación: el gótico en nueve rasgos y nueve ejemplos literarios, a partir de Jerrold E. Hogle.">
@@ -19,6 +25,7 @@ a{color:#0D0C0F}a:hover{color:#8C2420}
 .nav{transition:color .2s ease,border-color .2s ease}
 .nav:hover{color:#8C2420;border-color:#8C2420}
 [data-go]{cursor:pointer}
+.dk-btn .ic-out{display:none}.dk-root.is-out .dk-btn .ic-in{display:none}.dk-root.is-out .dk-btn .ic-out{display:block}
 video.anim{opacity:0;transition:opacity .5s ease;pointer-events:none}video.anim.ready{opacity:1}
 @media (prefers-reduced-motion: reduce){video.anim{display:none}}
 .bt{transition:background-color .22s ease,border-color .22s ease,color .22s ease,box-shadow .22s ease,transform .22s ease}
@@ -490,7 +497,7 @@ body[data-dc-editor-on] .dk-ui{display:none}
 <video class="dk-vid" data-k="c10" src="video/arrugado-10.mp4" preload="none" muted playsinline aria-hidden="true"></video>
 </div>
 <div class="dk-ui" role="toolbar" aria-label="Controles de la presentación">
-<button class="dk-btn" type="button" data-act="fs" aria-label="Pantalla completa (F)" title="Pantalla completa (F)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5"></path><path d="M20 9V4h-5"></path><path d="M4 15v5h5"></path><path d="M20 15v5h-5"></path></svg></button>
+<button class="dk-btn" type="button" data-act="fs" aria-label="Pantalla completa (F)" title="Pantalla completa (F)"><svg class="ic-in" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5"></path><path d="M20 9V4h-5"></path><path d="M4 15v5h5"></path><path d="M20 15v5h-5"></path></svg><svg class="ic-out" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4v5H4"></path><path d="M15 4v5h5"></path><path d="M9 20v-5H4"></path><path d="M15 20v-5h5"></path></svg></button>
 </div>
 <div class="dk-toast" role="status"></div>
 </div>
@@ -638,6 +645,8 @@ class Presentacion extends Base {
 
   // ---- pantalla completa ----
   fsEl() { return document.fullscreenElement || document.webkitFullscreenElement; }
+  ios() { const u = navigator.userAgent || ''; return /iP(hone|od|ad)/.test(u) || (/Macintosh/.test(u) && navigator.maxTouchPoints > 1); }
+  standalone() { return navigator.standalone === true || this.mq('(display-mode: fullscreen)') || this.mq('(display-mode: standalone)'); }
   canFs() {
     const d = document, el = d.documentElement;
     return !!((el.requestFullscreen || el.webkitRequestFullscreen) && (d.fullscreenEnabled || d.webkitFullscreenEnabled));
@@ -668,11 +677,13 @@ class Presentacion extends Base {
   fallbackFs() {
     if (this.touch()) {
       const r = this.q('.dk-root');
-      if (r && r.clientHeight > r.clientWidth) {
+      const portrait = !!r && r.clientHeight > r.clientWidth;
+      const tip = (this.ios() && !this.standalone()) ? ' Para quitar también las barras de Safari: botón Compartir › «Agregar a inicio», y ábrela desde ese ícono.' : '';
+      if (portrait) {
         this.setRot(true);
-        this.toast('Gira el teléfono hacia la izquierda para verla en grande. «Salir» la devuelve.');
+        this.toast('Gira el teléfono hacia la izquierda: la lámina ocupa toda la pantalla. El mismo botón la devuelve.' + tip);
       } else {
-        this.toast('En el teléfono, el navegador no deja que una página use la pantalla completa. La lámina ya ocupa todo el espacio disponible.');
+        this.toast(this.standalone() ? 'La presentación ya ocupa toda la pantalla.' : 'Este navegador no deja abrir la pantalla completa en el teléfono; la lámina ya ocupa todo el espacio.' + tip);
       }
       return;
     }
@@ -681,7 +692,7 @@ class Presentacion extends Base {
   toast(msg) {
     this.setState({ toast: msg });
     clearTimeout(this.toastTimer);
-    if (msg) this.toastTimer = setTimeout(() => this.setState({ toast: '' }), 6500);
+    if (msg) this.toastTimer = setTimeout(() => this.setState({ toast: '' }), msg.length > 120 ? 10000 : 6500);
   }
 
   showSlide(i) {
@@ -897,7 +908,7 @@ class Presentacion extends Base {
     const s = this.state;
     const out = s.fs || s.rot;
     return {
-      rootCls: (s.ready ? 'dk-ready' : 'dk-wait') + (s.ui ? ' ui' : ''),
+      rootCls: (s.ready ? 'dk-ready' : 'dk-wait') + (s.ui ? ' ui' : '') + (out ? ' is-out' : ''),
       toast: s.toast,
       toastCls: s.toast ? 'dk-toast on' : 'dk-toast',
       fsLabel: out ? 'Salir de pantalla completa (F)' : 'Pantalla completa (F)',
